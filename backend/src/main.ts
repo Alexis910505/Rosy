@@ -16,11 +16,10 @@ async function bootstrap() {
     : [
         'http://localhost:3000',
         'http://localhost:3001',
-        'https://bilateral-nosebanded-erma.ngrok-free.app',
-        'https://bilateral-nosebanded-erma.ngrok-free.dev',
         // Permitir todas las URLs de Vercel
         /^https:\/\/.*\.vercel\.app$/,
         /^https:\/\/.*\.vercel\.dev$/,
+        // URLs de ngrok deben configurarse en ALLOWED_ORIGINS
       ];
 
   app.enableCors({

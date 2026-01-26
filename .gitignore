@@ -11,6 +11,11 @@ build/
 .env
 .env.local
 .env.*.local
+.env.production
+.env.development
+.env.test
+*.env
+!.env.example
 
 # IDE
 .idea/
@@ -180,3 +185,30 @@ backend/uploads/*
 test-sync.txt
 backend-test.txt
 *.test.txt
+
+# Security - Keys and certificates
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+*.private
+
+# Configuration files with sensitive data
+config.local.json
+config.production.json
+secrets.json
+credentials.json
+
+# Railway/Render configuration (puede contener tokens)
+railway.json
+render.yaml
+!render.yaml.example
+
+# Backup files
+*.backup
+*.bak
+*.old
