@@ -1,13 +1,18 @@
 name: Deploy Backoffice to GitHub Pages
 
+# ⚠️ Este workflow está deshabilitado por defecto
+# Solo se ejecuta si GitHub Pages está habilitado en el repositorio
+# Si usas Vercel, no necesitas este workflow
+
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'backoffice/**'
-      - '.github/workflows/deploy-backoffice-pages.yml'
-  workflow_dispatch:
+  workflow_dispatch:  # Solo ejecución manual
+  # Deshabilitado automático hasta que Pages esté configurado
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - 'backoffice/**'
+  #     - '.github/workflows/deploy-backoffice-pages.yml'
 
 permissions:
   contents: read
