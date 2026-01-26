@@ -239,18 +239,17 @@ Ver la guía completa en [DEPLOY_BACKOFFICE.md](./docs/DEPLOY_BACKOFFICE.md)
 
 ### Deploy Rápido:
 
-**Backend con Railway:**
-1. Ve a https://railway.app
-2. Crea proyecto desde GitHub
-3. Agrega PostgreSQL database
-4. Configura variables de entorno
-5. ¡Deploy automático!
+**Backend:**
+- **Opción 1 (Temporal - Ngrok):** Ya configurado en `https://bilateral-nosebanded-erma.ngrok-free.dev/v1`
+- **Opción 2 (Permanente - Railway):** Ve a https://railway.app, crea proyecto, agrega PostgreSQL, configura variables
+- Ver [CONFIGURACION_NGROK.md](./docs/CONFIGURACION_NGROK.md) para ngrok
+- Ver [DEPLOY_BACKEND.md](./docs/DEPLOY_BACKEND.md) para deploy permanente
 
 **Backoffice con Vercel:**
 1. Ve a https://vercel.com
 2. Importa el repositorio
 3. Configura `Root Directory: backoffice`
-4. Agrega `NEXT_PUBLIC_API_URL` con la URL de tu backend
+4. Agrega `NEXT_PUBLIC_API_URL` = `https://bilateral-nosebanded-erma.ngrok-free.dev/v1` (o URL permanente)
 5. ¡Deploy automático!
 
 ## 📚 Documentación Completa
