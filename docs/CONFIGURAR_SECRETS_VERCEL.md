@@ -117,23 +117,23 @@ https://bilateral-nosebanded-erma.ngrok-free.dev/v1
 3. Agrega cada secret uno por uno:
 
    **Secret 1: VERCEL_TOKEN**
-   - Name: `VERCEL_TOKEN`
-   - Value: (pega el token que copiaste)
+   - **Name:** `VERCEL_TOKEN`
+   - **Secret:** (pega el token que copiaste)
    - Click en **"Add secret"**
 
    **Secret 2: VERCEL_ORG_ID**
-   - Name: `VERCEL_ORG_ID`
-   - Value: (tu org ID, ej: `alexis910505`)
+   - **Name:** `VERCEL_ORG_ID`
+   - **Secret:** `alexis910505s-projects`
    - Click en **"Add secret"**
 
    **Secret 3: VERCEL_PROJECT_ID**
-   - Name: `VERCEL_PROJECT_ID`
-   - Value: (tu project ID, ej: `beautystyle-backoffice` o `prj_xxxxx`)
+   - **Name:** `VERCEL_PROJECT_ID`
+   - **Secret:** `beautystyle` (o el ID único si lo ves en Settings)
    - Click en **"Add secret"**
 
    **Secret 4: NEXT_PUBLIC_API_URL (Opcional)**
-   - Name: `NEXT_PUBLIC_API_URL`
-   - Value: (URL de tu backend, ej: `https://tu-backend.railway.app/v1`)
+   - **Name:** `NEXT_PUBLIC_API_URL`
+   - **Secret:** (URL de tu backend, ej: `https://tu-backend.railway.app/v1`)
    - Click en **"Add secret"**
 
 4. Verifica que todos los secrets estén listados
