@@ -160,6 +160,17 @@ git pull origin master
 
 > **Nota**: Cada carpeta tiene su propio README con instrucciones específicas de instalación y configuración.
 
+### Opción 3: Git Submodules (Repositorios Independientes)
+
+Si prefieres que cada área sea un **repositorio completamente independiente**, puedes usar **Git Submodules**. Esto permite:
+
+- ✅ Repositorios separados en GitHub (beautystyle-backend, beautystyle-backoffice, beautystyle-mobile)
+- ✅ Historial y versiones independientes
+- ✅ Permisos y colaboradores específicos por repo
+- ✅ Clonado más simple: `git clone https://github.com/Alexis910505/beautystyle-backend.git`
+
+Ver la guía completa en [GIT_SUBMODULES.md](./docs/GIT_SUBMODULES.md) para convertir el proyecto a esta estructura.
+
 ## 🛠️ Tecnologías
 
 - **Backend**: NestJS 11, PostgreSQL, TypeORM
@@ -197,6 +208,7 @@ Ver guía completa en `backend/DATABASE_SETUP.md`
 - [MULTI_TENANT.md](./docs/MULTI_TENANT.md) - Arquitectura multi-tenant
 - [QUICK_START.md](./docs/QUICK_START.md) - Guía de inicio rápido
 - [CLONADO_INDEPENDIENTE.md](./docs/CLONADO_INDEPENDIENTE.md) - Cómo clonar solo una parte del proyecto
+- [GIT_SUBMODULES.md](./docs/GIT_SUBMODULES.md) - Guía para usar Git Submodules (repositorios independientes)
 - [BACKOFFICE_COMPLETE.md](./docs/BACKOFFICE_COMPLETE.md) - Panel de administración web
 - [PROJECT_COMPLETE.md](./docs/PROJECT_COMPLETE.md) - Resumen completo del proyecto
 - [FINAL_SUMMARY.md](./docs/FINAL_SUMMARY.md) - Resumen final del proyecto
