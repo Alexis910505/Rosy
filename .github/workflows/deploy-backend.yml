@@ -13,9 +13,6 @@ jobs:
   deploy-railway:
     name: Deploy to Railway
     runs-on: ubuntu-latest
-    # Solo ejecutar si los secrets están configurados
-    
-    
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -37,13 +34,11 @@ jobs:
         run: |
           railway login --token $RAILWAY_TOKEN
           railway up --service ${{ secrets.RAILWAY_SERVICE_ID }}
+        continue-on-error: true
 
   deploy-render:
     name: Deploy to Render
     runs-on: ubuntu-latest
-    # Solo ejecutar si los secrets están configurados
-    
-    
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -53,13 +48,14 @@ jobs:
         with:
           service-id: ${{ secrets.RENDER_SERVICE_ID }}
           api-key: ${{ secrets.RENDER_API_KEY }}
+        continue-on-error: true
 
   build-only:
     name: Build Verification
     runs-on: ubuntu-latest
-    # Ejecutar si los secrets NO están configurados (solo verificar build)
+    # Este job se ejecuta siempre como fallback
     if: always()
-    
+    needs: [deploy-railway, deploy-render]
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -83,3 +79,5 @@ jobs:
         run: |
           echo "⚠️ Build exitoso, pero deploy requiere secrets configurados"
           echo "Para habilitar deploy automático, agrega los secrets en GitHub"
+          echo "Railway: RAILWAY_TOKEN, RAILWAY_SERVICE_ID"
+          echo "Render: RENDER_SERVICE_ID, RENDER_API_KEY"
