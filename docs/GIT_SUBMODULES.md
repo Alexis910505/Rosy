@@ -82,7 +82,7 @@ git submodule add https://github.com/Alexis910505/beautystyle-mobile.git mobile
 # Commit de los cambios
 git add .gitmodules
 git commit -m "refactor: convertir a estructura de submodules"
-git push origin master
+git push origin main
 ```
 
 ## 🚀 Trabajar con Submodules

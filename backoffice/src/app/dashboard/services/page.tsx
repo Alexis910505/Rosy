@@ -203,12 +203,12 @@ export default function ServicesPage() {
         bValue = b.name.toLowerCase()
         break
       case 'price':
-        aValue = typeof a.price === 'number' ? a.price : parseFloat(a.price?.toString() || '0')
-        bValue = typeof b.price === 'number' ? b.price : parseFloat(b.price?.toString() || '0')
+        aValue = typeof a.price === 'number' ? a.price : parseFloat(String(a.price || '0'))
+        bValue = typeof b.price === 'number' ? b.price : parseFloat(String(b.price || '0'))
         break
       case 'duration_min':
-        aValue = typeof a.duration_min === 'number' ? a.duration_min : parseInt(a.duration_min?.toString() || '0')
-        bValue = typeof b.duration_min === 'number' ? b.duration_min : parseInt(b.duration_min?.toString() || '0')
+        aValue = typeof a.duration_min === 'number' ? a.duration_min : parseInt(String(a.duration_min || '0'), 10)
+        bValue = typeof b.duration_min === 'number' ? b.duration_min : parseInt(String(b.duration_min || '0'), 10)
         break
       case 'category':
         aValue = (a.category || '').toLowerCase()

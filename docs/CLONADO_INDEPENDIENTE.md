@@ -38,7 +38,7 @@ echo ".gitignore" >> .git/info/sparse-checkout
 echo "README.md" >> .git/info/sparse-checkout
 
 # 6. Clonar
-git pull origin master
+git pull origin main
 
 # 7. Instalar dependencias
 cd backend
@@ -57,7 +57,7 @@ echo "backoffice/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
 echo ".gitignore" >> .git/info/sparse-checkout
 echo "README.md" >> .git/info/sparse-checkout
-git pull origin master
+git pull origin main
 cd backoffice
 npm install
 ```
@@ -74,7 +74,7 @@ echo "mobile/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
 echo ".gitignore" >> .git/info/sparse-checkout
 echo "README.md" >> .git/info/sparse-checkout
-git pull origin master
+git pull origin main
 cd mobile
 flutter pub get
 ```
@@ -108,13 +108,13 @@ git add backend/src/...
 git commit -m "feat: nueva funcionalidad"
 
 # Push
-git push origin master
+git push origin main
 ```
 
 ### Actualizar desde el repositorio
 
 ```bash
-git pull origin master
+git pull origin main
 ```
 
 ## 📝 Notas Importantes

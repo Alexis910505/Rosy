@@ -133,7 +133,7 @@ git remote add origin https://github.com/Alexis910505/beautystyle.git
 git config core.sparseCheckout true
 echo "backend/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-git pull origin master
+git pull origin main
 ```
 
 #### Solo Backoffice
@@ -144,7 +144,7 @@ git remote add origin https://github.com/Alexis910505/beautystyle.git
 git config core.sparseCheckout true
 echo "backoffice/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-git pull origin master
+git pull origin main
 ```
 
 #### Solo Mobile
@@ -155,7 +155,7 @@ git remote add origin https://github.com/Alexis910505/beautystyle.git
 git config core.sparseCheckout true
 echo "mobile/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-git pull origin master
+git pull origin main
 ```
 
 > **Nota**: Cada carpeta tiene su propio README con instrucciones específicas de instalación y configuración.
@@ -217,19 +217,66 @@ docker-compose up -d
 ### Opción 2: PostgreSQL Local
 Ver guía completa en `backend/DATABASE_SETUP.md`
 
+## 🌐 Desplegar en Internet
+
+### Backend (API)
+
+El backend puede desplegarse en:
+- **Railway (Recomendado):** PostgreSQL incluido, deploy automático, SSL gratuito
+- **Render:** Similar a Railway, también muy fácil
+- **Docker + VPS:** Para más control
+
+Ver la guía completa en [DEPLOY_BACKEND.md](./docs/DEPLOY_BACKEND.md)
+
+### Backoffice (Web)
+
+El backoffice puede desplegarse en:
+- **Vercel (Recomendado):** Deploy automático desde GitHub, SSL gratuito, CDN global
+- **GitHub Pages:** Gratis, pero requiere export estático
+- **Netlify:** Alternativa similar a Vercel
+
+Ver la guía completa en [DEPLOY_BACKOFFICE.md](./docs/DEPLOY_BACKOFFICE.md)
+
+### Deploy Rápido:
+
+**Backend:**
+- **Opción 1 (Temporal - Ngrok):** Ya configurado en `https://bilateral-nosebanded-erma.ngrok-free.dev/v1`
+- **Opción 2 (Permanente - Railway):** Ve a https://railway.app, crea proyecto, agrega PostgreSQL, configura variables
+- Ver [CONFIGURACION_NGROK.md](./docs/CONFIGURACION_NGROK.md) para ngrok
+- Ver [DEPLOY_BACKEND.md](./docs/DEPLOY_BACKEND.md) para deploy permanente
+
+**Backoffice con Vercel:**
+1. Ve a https://vercel.com
+2. Importa el repositorio
+3. Configura `Root Directory: backoffice`
+4. Agrega `NEXT_PUBLIC_API_URL` = `https://bilateral-nosebanded-erma.ngrok-free.dev/v1` (o URL permanente)
+5. ¡Deploy automático!
+
 ## 📚 Documentación Completa
 
+### 🚀 Inicio Rápido
+- [QUICK_START.md](./docs/QUICK_START.md) - Guía de inicio rápido
+- [SETUP_SUBREPOS.md](./docs/SETUP_SUBREPOS.md) - Configuración inicial de subrepositorios
+- [VERIFICAR_FUNCIONAMIENTO.md](./docs/VERIFICAR_FUNCIONAMIENTO.md) - Cómo verificar que todo funciona
+- [DEPLOY_BACKEND.md](./docs/DEPLOY_BACKEND.md) - **Desplegar backend en internet** 🚀
+- [DEPLOY_BACKOFFICE.md](./docs/DEPLOY_BACKOFFICE.md) - **Desplegar backoffice en internet** 🌐
+
+### 🔄 Flujo de Trabajo
+- [FLUJO_TRABAJO_HIBRIDO.md](./docs/FLUJO_TRABAJO_HIBRIDO.md) - **Flujo híbrido: trabajar en el padre con sincronización automática** ⭐
+- [CLONADO_INDEPENDIENTE.md](./docs/CLONADO_INDEPENDIENTE.md) - Cómo clonar solo una parte del proyecto
+- [GIT_SUBMODULES.md](./docs/GIT_SUBMODULES.md) - Guía para usar Git Submodules
+
+### 📖 Documentación Técnica
 - [ERD.md](./docs/ERD.md) - Diagrama de base de datos
 - [API_ENDPOINTS.md](./docs/API_ENDPOINTS.md) - Endpoints REST
 - [FLUTTER_STRUCTURE.md](./docs/FLUTTER_STRUCTURE.md) - Estructura Flutter
 - [MULTI_TENANT.md](./docs/MULTI_TENANT.md) - Arquitectura multi-tenant
-- [QUICK_START.md](./docs/QUICK_START.md) - Guía de inicio rápido
-- [CLONADO_INDEPENDIENTE.md](./docs/CLONADO_INDEPENDIENTE.md) - Cómo clonar solo una parte del proyecto
-- [FLUJO_TRABAJO_HIBRIDO.md](./docs/FLUJO_TRABAJO_HIBRIDO.md) - **Flujo híbrido: trabajar en el padre con sincronización automática** ⭐
-- [SETUP_SUBREPOS.md](./docs/SETUP_SUBREPOS.md) - **Configuración inicial de subrepositorios** 🚀
-- [GIT_SUBMODULES.md](./docs/GIT_SUBMODULES.md) - Guía para usar Git Submodules (repositorios independientes)
-- [BACKOFFICE_COMPLETE.md](./docs/BACKOFFICE_COMPLETE.md) - Panel de administración web
+
+### 📝 Resúmenes y Estado
 - [PROJECT_COMPLETE.md](./docs/PROJECT_COMPLETE.md) - Resumen completo del proyecto
+- [BACKOFFICE_COMPLETE.md](./docs/BACKOFFICE_COMPLETE.md) - Panel de administración web
 - [FINAL_SUMMARY.md](./docs/FINAL_SUMMARY.md) - Resumen final del proyecto
 - [IMPLEMENTATION_SUMMARY.md](./docs/IMPLEMENTATION_SUMMARY.md) - Resumen de implementación
 
+### 🤝 Contribuir
+- [CONTRIBUTING.md](./CONTRIBUTING.md) - Guía de contribución y convenciones de commits

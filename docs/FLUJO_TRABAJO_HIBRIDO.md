@@ -259,7 +259,7 @@ Puedes crear un workflow de GitHub Actions que sincronice automáticamente cuand
 name: Sync to Subrepos
 on:
   push:
-    branches: [main, master]
+    branches: [main]
 jobs:
   sync:
     runs-on: ubuntu-latest
