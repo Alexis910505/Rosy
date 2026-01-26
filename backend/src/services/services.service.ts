@@ -36,9 +36,12 @@ export class ServicesService {
   async findAll(businessId: string | null, category?: string) {
     const queryBuilder = this.serviceRepository.createQueryBuilder('service');
     
-    // Si hay businessId, mostrar SOLO servicios de esa agencia (no servicios globales)
+    // Si hay businessId, mostrar servicios de esa agencia Y servicios globales (sin business_id)
     if (businessId) {
-      queryBuilder.where('service.business_id = :businessId', { businessId });
+      queryBuilder.where(
+        '(service.business_id = :businessId OR service.business_id IS NULL)',
+        { businessId }
+      );
     } else {
       // Si no hay businessId, mostrar solo servicios globales
       queryBuilder.where('service.business_id IS NULL');
@@ -68,9 +71,12 @@ export class ServicesService {
     const queryBuilder = this.serviceRepository.createQueryBuilder('service')
       .where('service.is_active = :isActive', { isActive: true });
     
-    // Si hay businessId, mostrar SOLO servicios de esa agencia (no servicios globales)
+    // Si hay businessId, mostrar servicios de esa agencia Y servicios globales (sin business_id)
     if (businessId) {
-      queryBuilder.andWhere('service.business_id = :businessId', { businessId });
+      queryBuilder.andWhere(
+        '(service.business_id = :businessId OR service.business_id IS NULL)',
+        { businessId }
+      );
     } else {
       // Si no hay businessId, mostrar solo servicios globales
       queryBuilder.andWhere('service.business_id IS NULL');
@@ -83,9 +89,12 @@ export class ServicesService {
     const queryBuilder = this.serviceRepository.createQueryBuilder('service')
       .where('service.id = :id', { id });
     
-    // Si hay businessId, buscar SOLO servicios de esa agencia (no servicios globales)
+    // Si hay businessId, buscar servicios de esa agencia Y servicios globales (sin business_id)
     if (businessId) {
-      queryBuilder.andWhere('service.business_id = :businessId', { businessId });
+      queryBuilder.andWhere(
+        '(service.business_id = :businessId OR service.business_id IS NULL)',
+        { businessId }
+      );
     } else {
       // Si no hay businessId, buscar solo servicios globales
       queryBuilder.andWhere('service.business_id IS NULL');
@@ -128,9 +137,12 @@ export class ServicesService {
       .where('service.is_active = :isActive', { isActive: true })
       .select('service.category');
     
-    // Si hay businessId, mostrar SOLO categorías de servicios de esa agencia (no servicios globales)
+    // Si hay businessId, mostrar categorías de servicios de esa agencia Y servicios globales
     if (businessId) {
-      queryBuilder.andWhere('service.business_id = :businessId', { businessId });
+      queryBuilder.andWhere(
+        '(service.business_id = :businessId OR service.business_id IS NULL)',
+        { businessId }
+      );
     } else {
       // Si no hay businessId, mostrar solo categorías de servicios globales
       queryBuilder.andWhere('service.business_id IS NULL');
