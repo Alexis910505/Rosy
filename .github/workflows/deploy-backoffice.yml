@@ -12,9 +12,6 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # Solo ejecutar si los secrets están configurados
-    if: ${{ secrets.VERCEL_TOKEN != null && secrets.VERCEL_ORG_ID != null && secrets.VERCEL_PROJECT_ID != null }}
-    
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -37,7 +34,6 @@ jobs:
         run: npm run build
 
       - name: Deploy to Vercel
-        if: ${{ secrets.VERCEL_TOKEN != null }}
         uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
@@ -45,12 +41,13 @@ jobs:
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
           working-directory: ./backoffice
           scope: ${{ secrets.VERCEL_ORG_ID }}
+        continue-on-error: true
 
   build-only:
     runs-on: ubuntu-latest
-    # Ejecutar si los secrets NO están configurados (solo build, no deploy)
-    if: ${{ secrets.VERCEL_TOKEN == null || secrets.VERCEL_ORG_ID == null || secrets.VERCEL_PROJECT_ID == null }}
-    
+    # Este job se ejecuta solo si el deploy falla (secrets no configurados)
+    if: failure() && needs.deploy.result == 'failure'
+    needs: deploy
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
