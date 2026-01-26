@@ -226,6 +226,7 @@ Ver guía completa en `backend/DATABASE_SETUP.md`
 - [QUICK_START.md](./docs/QUICK_START.md) - Guía de inicio rápido
 - [CLONADO_INDEPENDIENTE.md](./docs/CLONADO_INDEPENDIENTE.md) - Cómo clonar solo una parte del proyecto
 - [FLUJO_TRABAJO_HIBRIDO.md](./docs/FLUJO_TRABAJO_HIBRIDO.md) - **Flujo híbrido: trabajar en el padre con sincronización automática** ⭐
+- [VERIFICAR_FUNCIONAMIENTO.md](./docs/VERIFICAR_FUNCIONAMIENTO.md) - **Cómo verificar que los 3 subrepositorios y el padre funcionan** ✅
 - [SETUP_SUBREPOS.md](./docs/SETUP_SUBREPOS.md) - **Configuración inicial de subrepositorios** 🚀
 - [GIT_SUBMODULES.md](./docs/GIT_SUBMODULES.md) - Guía para usar Git Submodules (repositorios independientes)
 - [BACKOFFICE_COMPLETE.md](./docs/BACKOFFICE_COMPLETE.md) - Panel de administración web
