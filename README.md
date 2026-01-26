@@ -105,6 +105,62 @@ beautystyle/
 └── docs/             # Documentación
 ```
 
+## 👥 Trabajo Colaborativo Independiente
+
+Este es un **monorepo** con 3 proyectos independientes. Cada colaborador puede trabajar solo en su área sin necesidad de clonar todo el proyecto.
+
+### Opción 1: Clonar Todo el Repositorio (Recomendado)
+
+```bash
+git clone https://github.com/Alexis910505/beautystyle.git
+cd beautystyle
+```
+
+Luego trabaja solo en la carpeta que te corresponda:
+- **Backend**: `cd backend && npm install && npm run start:dev`
+- **Backoffice**: `cd backoffice && npm install && npm run dev`
+- **Mobile**: `cd mobile && flutter pub get && flutter run`
+
+### Opción 2: Clonar Solo una Carpeta (Sparse Checkout)
+
+Si solo necesitas trabajar en una parte específica, puedes usar **Git Sparse Checkout**:
+
+#### Solo Backend
+```bash
+mkdir rosy-backend && cd rosy-backend
+git init
+git remote add origin https://github.com/Alexis910505/beautystyle.git
+git config core.sparseCheckout true
+echo "backend/*" >> .git/info/sparse-checkout
+echo "docs/*" >> .git/info/sparse-checkout
+echo "docker-compose.yml" >> .git/info/sparse-checkout
+git pull origin master
+```
+
+#### Solo Backoffice
+```bash
+mkdir rosy-backoffice && cd rosy-backoffice
+git init
+git remote add origin https://github.com/Alexis910505/beautystyle.git
+git config core.sparseCheckout true
+echo "backoffice/*" >> .git/info/sparse-checkout
+echo "docs/*" >> .git/info/sparse-checkout
+git pull origin master
+```
+
+#### Solo Mobile
+```bash
+mkdir rosy-mobile && cd rosy-mobile
+git init
+git remote add origin https://github.com/Alexis910505/beautystyle.git
+git config core.sparseCheckout true
+echo "mobile/*" >> .git/info/sparse-checkout
+echo "docs/*" >> .git/info/sparse-checkout
+git pull origin master
+```
+
+> **Nota**: Cada carpeta tiene su propio README con instrucciones específicas de instalación y configuración.
+
 ## 🛠️ Tecnologías
 
 - **Backend**: NestJS 11, PostgreSQL, TypeORM
@@ -140,6 +196,7 @@ Ver guía completa en `backend/DATABASE_SETUP.md`
 - [FLUTTER_STRUCTURE.md](./docs/FLUTTER_STRUCTURE.md) - Estructura Flutter
 - [MULTI_TENANT.md](./docs/MULTI_TENANT.md) - Arquitectura multi-tenant
 - [QUICK_START.md](./docs/QUICK_START.md) - Guía de inicio rápido
+- [CLONADO_INDEPENDIENTE.md](./docs/CLONADO_INDEPENDIENTE.md) - Cómo clonar solo una parte del proyecto
 - [BACKOFFICE_COMPLETE.md](./BACKOFFICE_COMPLETE.md) - Panel de administración web
 - [PROJECT_COMPLETE.md](./PROJECT_COMPLETE.md) - Resumen completo del proyecto
 

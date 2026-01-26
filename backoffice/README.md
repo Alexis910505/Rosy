@@ -2,6 +2,36 @@
 
 Panel web de administración para el sistema de reservas Rosy, construido con Next.js 14 y React.
 
+## 📥 Clonar Solo Esta Carpeta
+
+Si solo trabajas en el backoffice, puedes clonar únicamente esta carpeta:
+
+```bash
+# Crear un directorio vacío
+mkdir rosy-backoffice
+cd rosy-backoffice
+
+# Inicializar git
+git init
+
+# Agregar el remote
+git remote add origin https://github.com/Alexis910505/beautystyle.git
+
+# Habilitar sparse checkout
+git config core.sparseCheckout true
+
+# Especificar qué carpetas incluir
+echo "backoffice/*" >> .git/info/sparse-checkout
+echo "docs/*" >> .git/info/sparse-checkout
+echo ".gitignore" >> .git/info/sparse-checkout
+echo "README.md" >> .git/info/sparse-checkout
+
+# Clonar solo lo especificado
+git pull origin master
+```
+
+O simplemente clona el repositorio completo y trabaja solo en la carpeta `backoffice/`.
+
 ## 🚀 Inicio Rápido
 
 ### Instalación
