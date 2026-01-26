@@ -1,0 +1,42 @@
+# <type>(<scope>): <subject>
+#
+# <body>
+#
+# <footer>
+
+# Tipos de commit (type):
+#   feat:     Nueva funcionalidad
+#   fix:      Corrección de bug
+#   docs:     Cambios en documentación
+#   style:    Cambios de formato (no afectan código)
+#   refactor: Refactorización de código
+#   test:     Agregar o modificar tests
+#   chore:    Tareas de mantenimiento
+#   perf:     Mejoras de rendimiento
+#   ci:       Cambios en CI/CD
+#   build:    Cambios en sistema de build
+#   revert:   Revertir un commit anterior
+
+# Scope (opcional):
+#   backend, backoffice, mobile, docs, scripts, etc.
+
+# Subject:
+#   - Usar imperativo, presente: "agrega" no "agregué" ni "agregando"
+#   - Primera letra en minúscula
+#   - Sin punto al final
+#   - Máximo 50 caracteres
+
+# Body (opcional):
+#   - Explicar el "qué" y "por qué", no el "cómo"
+#   - Separar del subject con línea en blanco
+#   - Usar imperativo, presente
+
+# Footer (opcional):
+#   - Referencias a issues: "Closes #123"
+#   - Breaking changes: "BREAKING CHANGE: descripción"
+
+# Ejemplos:
+#   feat(backend): agregar endpoint de autenticación
+#   fix(mobile): corregir validación de formulario
+#   docs: actualizar guía de instalación
+#   refactor(backoffice): simplificar lógica de estado
