@@ -214,10 +214,23 @@ Si ya tienes el proyecto en un solo repositorio, aquí está el proceso completo
 
 Puedo crear un script que automatice todo el proceso.
 
+## 🔄 Flujo de Trabajo Híbrido (Recomendado)
+
+Si quieres trabajar en el **repositorio padre** con todo el código, pero mantener los **subrepositorios sincronizados**, usa el **Flujo de Trabajo Híbrido**.
+
+Ver la guía completa en [FLUJO_TRABAJO_HIBRIDO.md](./FLUJO_TRABAJO_HIBRIDO.md)
+
+Este flujo te permite:
+- ✅ Trabajar en el repositorio padre (todo el código en un lugar)
+- ✅ Mantener subrepositorios sincronizados automáticamente
+- ✅ Colaboradores trabajan en subrepositorios independientes
+- ✅ Sincronización bidireccional con scripts
+
 ## 📚 Referencias
 
 - [Git Submodules Documentation](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
 - [GitHub Submodules Guide](https://github.blog/2016-02-01-working-with-submodules/)
+- [Flujo de Trabajo Híbrido](./FLUJO_TRABAJO_HIBRIDO.md) - Trabajar en el padre con sincronización automática
 
 ## ❓ ¿Cuándo Usar Submodules?
 
@@ -226,6 +239,11 @@ Puedo crear un script que automatice todo el proceso.
 - ✅ Quieres historiales independientes
 - ✅ Necesitas permisos diferentes por repo
 - ✅ Quieres releases independientes
+
+**Usa Flujo Híbrido si:**
+- ✅ Trabajas en los 3 proyectos simultáneamente
+- ✅ Quieres ver todo el código en un solo lugar
+- ✅ Necesitas sincronización bidireccional automática
 
 **No uses Submodules si:**
 - ❌ El proyecto es pequeño y un solo equipo
