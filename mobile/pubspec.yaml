@@ -1,0 +1,57 @@
+name: beautystyle_mobile
+description: Sistema de reservas para agencias de belleza
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management & Routing
+  get: ^4.6.6
+
+  # HTTP Client
+  dio: ^5.4.0
+
+  # Models (Inmutables)
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.9.0
+
+  # Storage
+  shared_preferences: ^2.2.2
+
+  # UtilsS
+  intl: ^0.19.0
+  flutter_localizations:
+    sdk: flutter
+
+  # UI
+  flutter_svg: ^2.0.9
+  cached_network_image: ^3.3.1
+  table_calendar: ^3.0.9
+
+  # Notifications
+  firebase_messaging: ^14.7.9
+  flutter_local_notifications: ^17.2.3
+
+  # Icons
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Linting
+  flutter_lints: ^3.0.0
+
+  # Code Generation
+  build_runner: ^2.4.7
+  freezed: ^2.4.6
+  json_serializable: ^6.7.1
+
+flutter:
+  uses-material-design: true
+
