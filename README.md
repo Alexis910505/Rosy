@@ -219,20 +219,38 @@ Ver guía completa en `backend/DATABASE_SETUP.md`
 
 ## 🌐 Desplegar en Internet
 
-El backoffice puede desplegarse fácilmente en internet:
+### Backend (API)
 
+El backend puede desplegarse en:
+- **Railway (Recomendado):** PostgreSQL incluido, deploy automático, SSL gratuito
+- **Render:** Similar a Railway, también muy fácil
+- **Docker + VPS:** Para más control
+
+Ver la guía completa en [DEPLOY_BACKEND.md](./docs/DEPLOY_BACKEND.md)
+
+### Backoffice (Web)
+
+El backoffice puede desplegarse en:
 - **Vercel (Recomendado):** Deploy automático desde GitHub, SSL gratuito, CDN global
 - **GitHub Pages:** Gratis, pero requiere export estático
 - **Netlify:** Alternativa similar a Vercel
 
 Ver la guía completa en [DEPLOY_BACKOFFICE.md](./docs/DEPLOY_BACKOFFICE.md)
 
-### Deploy Rápido con Vercel:
+### Deploy Rápido:
 
+**Backend con Railway:**
+1. Ve a https://railway.app
+2. Crea proyecto desde GitHub
+3. Agrega PostgreSQL database
+4. Configura variables de entorno
+5. ¡Deploy automático!
+
+**Backoffice con Vercel:**
 1. Ve a https://vercel.com
-2. Importa el repositorio `beautystyle-backoffice`
+2. Importa el repositorio
 3. Configura `Root Directory: backoffice`
-4. Agrega variable de entorno: `NEXT_PUBLIC_API_URL`
+4. Agrega `NEXT_PUBLIC_API_URL` con la URL de tu backend
 5. ¡Deploy automático!
 
 ## 📚 Documentación Completa
@@ -241,6 +259,7 @@ Ver la guía completa en [DEPLOY_BACKOFFICE.md](./docs/DEPLOY_BACKOFFICE.md)
 - [QUICK_START.md](./docs/QUICK_START.md) - Guía de inicio rápido
 - [SETUP_SUBREPOS.md](./docs/SETUP_SUBREPOS.md) - Configuración inicial de subrepositorios
 - [VERIFICAR_FUNCIONAMIENTO.md](./docs/VERIFICAR_FUNCIONAMIENTO.md) - Cómo verificar que todo funciona
+- [DEPLOY_BACKEND.md](./docs/DEPLOY_BACKEND.md) - **Desplegar backend en internet** 🚀
 - [DEPLOY_BACKOFFICE.md](./docs/DEPLOY_BACKOFFICE.md) - **Desplegar backoffice en internet** 🌐
 
 ### 🔄 Flujo de Trabajo
