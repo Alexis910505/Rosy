@@ -32,6 +32,10 @@ jobs:
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
+          if [ -z "${{ secrets.RAILWAY_SERVICE_ID }}" ]; then
+            echo "⚠️ RAILWAY_SERVICE_ID no está configurado. Saltando deploy a Railway."
+            exit 0
+          fi
           railway up --service ${{ secrets.RAILWAY_SERVICE_ID }}
         continue-on-error: true
 
