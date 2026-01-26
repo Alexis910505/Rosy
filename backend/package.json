@@ -31,7 +31,8 @@
     "run-migration": "ts-node scripts/run-migration.ts",
     "update-user-role": "ts-node scripts/update-user-role.ts",
     "delete-all-appointments": "ts-node scripts/delete-all-appointments.ts",
-    "reset-password": "ts-node scripts/reset-user-password.ts"
+    "reset-password": "ts-node scripts/reset-user-password.ts",
+    "diagnose-data": "ts-node scripts/diagnose-data-issue.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.11",

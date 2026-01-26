@@ -82,7 +82,17 @@ export class ServicesService {
       queryBuilder.andWhere('service.business_id IS NULL');
     }
     
-    return queryBuilder.orderBy('service.name', 'ASC').getMany();
+    const services = await queryBuilder.orderBy('service.name', 'ASC').getMany();
+    
+    // Log para depuración
+    console.log(`[ServicesService.findActive] businessId: ${businessId}, found ${services.length} services`);
+    console.log(`[ServicesService.findActive] Services breakdown:`);
+    const withBusinessId = services.filter(s => s.business_id === businessId).length;
+    const global = services.filter(s => s.business_id === null).length;
+    console.log(`  - With business_id ${businessId}: ${withBusinessId}`);
+    console.log(`  - Global (NULL): ${global}`);
+    
+    return services;
   }
 
   async findOne(id: string, businessId: string | null) {
