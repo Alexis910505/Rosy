@@ -133,7 +133,6 @@ git remote add origin https://github.com/Alexis910505/beautystyle.git
 git config core.sparseCheckout true
 echo "backend/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-echo "docker-compose.yml" >> .git/info/sparse-checkout
 git pull origin master
 ```
 
@@ -183,6 +182,7 @@ git pull origin master
 
 ### Opción 1: Docker (Recomendado)
 ```bash
+cd backend
 docker-compose up -d
 ```
 
@@ -197,6 +197,8 @@ Ver guía completa en `backend/DATABASE_SETUP.md`
 - [MULTI_TENANT.md](./docs/MULTI_TENANT.md) - Arquitectura multi-tenant
 - [QUICK_START.md](./docs/QUICK_START.md) - Guía de inicio rápido
 - [CLONADO_INDEPENDIENTE.md](./docs/CLONADO_INDEPENDIENTE.md) - Cómo clonar solo una parte del proyecto
-- [BACKOFFICE_COMPLETE.md](./BACKOFFICE_COMPLETE.md) - Panel de administración web
-- [PROJECT_COMPLETE.md](./PROJECT_COMPLETE.md) - Resumen completo del proyecto
+- [BACKOFFICE_COMPLETE.md](./docs/BACKOFFICE_COMPLETE.md) - Panel de administración web
+- [PROJECT_COMPLETE.md](./docs/PROJECT_COMPLETE.md) - Resumen completo del proyecto
+- [FINAL_SUMMARY.md](./docs/FINAL_SUMMARY.md) - Resumen final del proyecto
+- [IMPLEMENTATION_SUMMARY.md](./docs/IMPLEMENTATION_SUMMARY.md) - Resumen de implementación
 

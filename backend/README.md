@@ -23,7 +23,6 @@ git config core.sparseCheckout true
 # Especificar qué carpetas incluir
 echo "backend/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-echo "docker-compose.yml" >> .git/info/sparse-checkout
 echo ".gitignore" >> .git/info/sparse-checkout
 echo "README.md" >> .git/info/sparse-checkout
 

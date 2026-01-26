@@ -113,7 +113,7 @@ docker logs rosy-postgres
 
 ### Docker Compose (Recomendado)
 
-Crea un archivo `docker-compose.yml` en la raíz del proyecto:
+El archivo `docker-compose.yml` ya está incluido en la carpeta `backend/`. Si necesitas crearlo, aquí está el contenido:
 
 ```yaml
 version: '3.8'
@@ -140,8 +140,9 @@ volumes:
   postgres_data:
 ```
 
-Ejecutar:
+Ejecutar desde la carpeta `backend/`:
 ```bash
+cd backend
 docker-compose up -d
 ```
 

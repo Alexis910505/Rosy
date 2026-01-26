@@ -34,7 +34,6 @@ git config core.sparseCheckout true
 # 5. Especificar carpetas a incluir
 echo "backend/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-echo "docker-compose.yml" >> .git/info/sparse-checkout
 echo ".gitignore" >> .git/info/sparse-checkout
 echo "README.md" >> .git/info/sparse-checkout
 
@@ -128,9 +127,8 @@ git pull origin master
 ## 🛠️ Estructura de Carpetas Incluidas
 
 ### Backend incluye:
-- `backend/` - Todo el código del backend
+- `backend/` - Todo el código del backend (incluye docker-compose.yml)
 - `docs/` - Documentación compartida
-- `docker-compose.yml` - Para levantar la base de datos
 - `.gitignore` y `README.md` - Archivos raíz
 
 ### Backoffice incluye:
