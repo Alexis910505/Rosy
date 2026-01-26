@@ -18,6 +18,9 @@ async function bootstrap() {
         'http://localhost:3001',
         'https://bilateral-nosebanded-erma.ngrok-free.app',
         'https://bilateral-nosebanded-erma.ngrok-free.dev',
+        // Permitir todas las URLs de Vercel
+        /^https:\/\/.*\.vercel\.app$/,
+        /^https:\/\/.*\.vercel\.dev$/,
       ];
 
   app.enableCors({
@@ -31,7 +34,14 @@ async function bootstrap() {
       }
       
       // Verificar si el origen está permitido
-      if (allowedOrigins.some(allowed => origin.includes(allowed) || origin === allowed)) {
+      const isAllowed = allowedOrigins.some(allowed => {
+        if (allowed instanceof RegExp) {
+          return allowed.test(origin);
+        }
+        return origin.includes(allowed) || origin === allowed;
+      });
+      
+      if (isAllowed) {
         callback(null, true);
       } else {
         console.warn(`CORS blocked origin: ${origin}`);
