@@ -14,7 +14,7 @@ jobs:
     name: Deploy to Railway
     runs-on: ubuntu-latest
     # Solo ejecutar si los secrets están configurados
-    if: ${{ github.ref == 'refs/heads/main' && secrets.RAILWAY_TOKEN != '' && secrets.RAILWAY_SERVICE_ID != '' }}
+    
     
     steps:
       - name: Checkout code
@@ -42,7 +42,7 @@ jobs:
     name: Deploy to Render
     runs-on: ubuntu-latest
     # Solo ejecutar si los secrets están configurados
-    if: ${{ github.ref == 'refs/heads/main' && secrets.RENDER_SERVICE_ID != '' && secrets.RENDER_API_KEY != '' }}
+    
     
     steps:
       - name: Checkout code
