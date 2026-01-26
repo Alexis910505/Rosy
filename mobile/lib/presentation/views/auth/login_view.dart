@@ -155,13 +155,18 @@ class _LoginViewState extends State<LoginView> {
                                   _obscurePassword
                                       ? Icons.visibility_outlined
                                       : Icons.visibility_off_outlined,
-                                  color: Colors.grey.shade600,
+                                  color: _obscurePassword
+                                      ? Colors.grey.shade600
+                                      : Colors.pink.shade400,
                                 ),
                                 onPressed: () {
                                   setState(() {
                                     _obscurePassword = !_obscurePassword;
                                   });
                                 },
+                                tooltip: _obscurePassword
+                                    ? 'Mostrar contraseña'
+                                    : 'Ocultar contraseña',
                               ),
                               filled: true,
                               fillColor: Colors.grey.shade50,
