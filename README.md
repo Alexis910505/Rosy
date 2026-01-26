@@ -133,7 +133,7 @@ git remote add origin https://github.com/Alexis910505/beautystyle.git
 git config core.sparseCheckout true
 echo "backend/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-git pull origin master
+git pull origin main
 ```
 
 #### Solo Backoffice
@@ -144,7 +144,7 @@ git remote add origin https://github.com/Alexis910505/beautystyle.git
 git config core.sparseCheckout true
 echo "backoffice/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-git pull origin master
+git pull origin main
 ```
 
 #### Solo Mobile
@@ -155,7 +155,7 @@ git remote add origin https://github.com/Alexis910505/beautystyle.git
 git config core.sparseCheckout true
 echo "mobile/*" >> .git/info/sparse-checkout
 echo "docs/*" >> .git/info/sparse-checkout
-git pull origin master
+git pull origin main
 ```
 
 > **Nota**: Cada carpeta tiene su propio README con instrucciones específicas de instalación y configuración.
