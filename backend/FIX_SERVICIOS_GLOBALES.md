@@ -40,16 +40,33 @@ if (businessId) {
 3. ✅ `findOne()` - Para obtener un servicio específico
 4. ✅ `getCategories()` - Para obtener categorías
 
-## 🔄 Reiniciar el Backend
+## 🔄 Desplegar a Producción
 
-Después de estos cambios, **reinicia el backend** para aplicar las correcciones:
+**⚠️ IMPORTANTE:** Estos cambios necesitan desplegarse a producción.
 
-```powershell
-# Detén el backend (Ctrl+C)
-# Reinicia
-cd C:\Proyectos\rosy\backend
-npm run start:dev
+### Opción 1: Despliegue Automático (GitHub Actions)
+
+Si tienes configurados los secrets en GitHub, el despliegue se ejecutará automáticamente cuando hagas push a `main`.
+
+**Verificar:**
+1. Ve a: https://github.com/Alexis910505/beautystyle/actions
+2. Busca el workflow "Deploy Backend"
+3. Verifica que se esté ejecutando o que haya completado exitosamente
+
+### Opción 2: Despliegue Manual
+
+**Railway:**
+```bash
+cd backend
+railway up
 ```
+
+**Render:**
+1. Ve a tu dashboard de Render
+2. Selecciona tu servicio de backend
+3. Ve a "Manual Deploy" > "Deploy latest commit"
+
+**Ver más detalles en:** `docs/DEPLOY_CAMBIOS_PRODUCCION.md`
 
 ## ✅ Verificar
 
