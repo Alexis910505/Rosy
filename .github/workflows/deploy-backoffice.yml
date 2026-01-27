@@ -33,7 +33,20 @@ jobs:
           NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL || 'http://localhost:3000/v1' }}
         run: npm run build
 
+      - name: Check Vercel secrets
+        id: check-vercel
+        run: |
+          if [ -z "${{ secrets.VERCEL_TOKEN }}" ] || [ -z "${{ secrets.VERCEL_ORG_ID }}" ] || [ -z "${{ secrets.VERCEL_PROJECT_ID }}" ]; then
+            echo "⚠️ Vercel secrets no están completamente configurados."
+            echo "Secrets requeridos: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID"
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "✅ Vercel secrets configurados"
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+
       - name: Deploy to Vercel
+        if: steps.check-vercel.outputs.skip != 'true'
         uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
@@ -42,6 +55,20 @@ jobs:
           working-directory: ./backoffice
           scope: ${{ secrets.VERCEL_ORG_ID }}
         continue-on-error: true
+
+      - name: Vercel deployment status
+        if: always() && steps.check-vercel.outputs.skip != 'true'
+        run: |
+          if [ "${{ job.status }}" == "success" ]; then
+            echo "✅ Deploy a Vercel completado exitosamente"
+          else
+            echo "❌ Deploy a Vercel falló"
+            echo "Verifica que:"
+            echo "1. VERCEL_TOKEN sea válido"
+            echo "2. VERCEL_ORG_ID corresponda a tu organización"
+            echo "3. VERCEL_PROJECT_ID corresponda a un proyecto existente"
+            echo "4. El proyecto esté vinculado a tu cuenta de Vercel"
+          fi
 
   build-only:
     runs-on: ubuntu-latest
@@ -69,10 +96,21 @@ jobs:
           NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL || 'http://localhost:3000/v1' }}
         run: npm run build
 
-      - name: Nota sobre deploy
+      - name: Deployment status summary
+        if: always()
         run: |
-          echo "⚠️ Build exitoso, pero deploy a Vercel requiere secrets configurados"
-          echo "Para habilitar deploy automático:"
-          echo "1. Ve a Settings > Secrets and variables > Actions"
-          echo "2. Agrega: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID"
-          echo "3. O despliega manualmente desde Vercel Dashboard"
+          echo "## 📊 Estado del Deploy" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Build" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Exitoso" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Vercel" >> $GITHUB_STEP_SUMMARY
+          echo "Para habilitar deploy automático a Vercel:" >> $GITHUB_STEP_SUMMARY
+          echo "1. Ve a Settings > Secrets and variables > Actions en GitHub" >> $GITHUB_STEP_SUMMARY
+          echo "2. Agrega los siguientes secrets:" >> $GITHUB_STEP_SUMMARY
+          echo "   - VERCEL_TOKEN: Token de API de Vercel" >> $GITHUB_STEP_SUMMARY
+          echo "   - VERCEL_ORG_ID: ID de tu organización en Vercel" >> $GITHUB_STEP_SUMMARY
+          echo "   - VERCEL_PROJECT_ID: ID del proyecto en Vercel" >> $GITHUB_STEP_SUMMARY
+          echo "3. O despliega manualmente desde Vercel Dashboard" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Nota:** Si el proyecto no existe en Vercel, créalo primero desde el dashboard." >> $GITHUB_STEP_SUMMARY
