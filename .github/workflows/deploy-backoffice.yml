@@ -52,12 +52,45 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           echo "🔍 Verificando conexión con Vercel..."
-          npx vercel@latest whoami --token $VERCEL_TOKEN || {
+          USER_INFO=$(npx vercel@latest whoami --token $VERCEL_TOKEN 2>&1) || {
             echo "❌ Error: No se pudo autenticar con Vercel"
             echo "Verifica que VERCEL_TOKEN sea válido"
             exit 1
           }
           echo "✅ Autenticación exitosa con Vercel"
+          echo "Usuario: $USER_INFO"
+          
+      - name: Get Vercel organization info
+        if: steps.check-vercel.outputs.skip != 'true'
+        working-directory: ./backoffice
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+        run: |
+          echo "📋 Información de la organización:"
+          echo "ORG_ID configurado: $VERCEL_ORG_ID"
+          echo ""
+          echo "Para obtener el ORG_ID correcto, ejecuta localmente:"
+          echo "  cd backoffice"
+          echo "  npx vercel teams ls"
+          echo "  # O desde el dashboard: Account Settings > Team ID"
+
+      - name: List Vercel projects
+        if: steps.check-vercel.outputs.skip != 'true'
+        working-directory: ./backoffice
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          echo "📋 Proyectos disponibles en la organización:"
+          npx vercel@latest projects ls --token $VERCEL_TOKEN --scope $VERCEL_ORG_ID 2>&1 || echo "No se pudieron listar proyectos (esto es normal si el ORG_ID es incorrecto)"
+          echo ""
+          echo "PROJECT_ID configurado: $VERCEL_PROJECT_ID"
+          echo ""
+          echo "💡 Si el proyecto no aparece en la lista, necesitas:"
+          echo "1. Crearlo en https://vercel.com/new"
+          echo "2. O verificar que el PROJECT_ID sea correcto"
 
       - name: Deploy to Vercel
         if: steps.check-vercel.outputs.skip != 'true'
