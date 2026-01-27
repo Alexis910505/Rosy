@@ -77,6 +77,7 @@ jobs:
 
       - name: List Vercel projects
         if: steps.check-vercel.outputs.skip != 'true'
+        id: list-projects
         working-directory: ./backoffice
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -84,13 +85,44 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           echo "📋 Proyectos disponibles en la organización:"
-          npx vercel@latest projects ls --token $VERCEL_TOKEN --scope $VERCEL_ORG_ID 2>&1 || echo "No se pudieron listar proyectos (esto es normal si el ORG_ID es incorrecto)"
+          PROJECTS_OUTPUT=$(npx vercel@latest projects ls --token $VERCEL_TOKEN --scope $VERCEL_ORG_ID 2>&1) || PROJECTS_OUTPUT="Error al listar proyectos"
+          echo "$PROJECTS_OUTPUT"
           echo ""
           echo "PROJECT_ID configurado: $VERCEL_PROJECT_ID"
           echo ""
-          echo "💡 Si el proyecto no aparece en la lista, necesitas:"
-          echo "1. Crearlo en https://vercel.com/new"
-          echo "2. O verificar que el PROJECT_ID sea correcto"
+          if echo "$PROJECTS_OUTPUT" | grep -q "$VERCEL_PROJECT_ID"; then
+            echo "✅ Proyecto encontrado en la lista"
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "⚠️ Proyecto no encontrado en la lista"
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Try to link/create project
+        if: steps.check-vercel.outputs.skip != 'true' && steps.list-projects.outputs.exists != 'true'
+        working-directory: ./backoffice
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          echo "🔗 Intentando vincular/crear proyecto..."
+          echo "⚠️ Si el proyecto no existe, necesitas crearlo manualmente desde https://vercel.com/new"
+          echo ""
+          echo "Pasos para crear el proyecto:"
+          echo "1. Ve a https://vercel.com/new"
+          echo "2. Importa el repositorio: Alexis910505/beautystyle"
+          echo "3. Configura Root Directory: backoffice"
+          echo "4. Framework: Next.js"
+          echo "5. Después de crear, copia el Project ID desde Settings > General"
+          echo "6. Actualiza el secret VERCEL_PROJECT_ID en GitHub"
+          echo ""
+          # Intentar link (esto puede fallar si el proyecto no existe)
+          npx vercel@latest link --yes --token $VERCEL_TOKEN --scope $VERCEL_ORG_ID --project $VERCEL_PROJECT_ID 2>&1 || {
+            echo "❌ No se pudo vincular el proyecto automáticamente"
+            echo "El proyecto debe ser creado manualmente primero"
+            exit 0
+          }
 
       - name: Deploy to Vercel
         if: steps.check-vercel.outputs.skip != 'true'
