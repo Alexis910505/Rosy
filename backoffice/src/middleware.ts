@@ -1,17 +1,10 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
+import createMiddleware from 'next-intl/middleware'
+import { routing } from './i18n/routing'
 
-export function middleware(request: NextRequest) {
-  // Permitir acceso a login sin autenticación
-  if (request.nextUrl.pathname.startsWith('/login')) {
-    return NextResponse.next()
-  }
-
-  // Para otras rutas, la verificación se hace en el cliente
-  return NextResponse.next()
-}
+export default createMiddleware(routing)
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+  // Match only internationalized pathnames
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
 }
 
