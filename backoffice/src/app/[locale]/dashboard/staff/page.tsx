@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import api from '@/lib/api'
 import { useAuthStore } from '@/store/authStore'
 
@@ -22,6 +23,7 @@ interface Business {
 }
 
 export default function StaffPage() {
+  const t = useTranslations()
   const { isSuperAdmin, isModerator } = useAuthStore()
   const [staff, setStaff] = useState<Staff[]>([])
   const [businesses, setBusinesses] = useState<Business[]>([])
@@ -70,7 +72,7 @@ export default function StaffPage() {
     } catch (error: any) {
       console.error('Error fetching staff:', error)
       console.error('Error response:', error.response?.data)
-      alert(`Error al cargar empleados: ${error.response?.data?.message || error.message || 'Error desconocido'}`)
+      alert(`${t('staff.loadError')}: ${error.response?.data?.message || error.message || t('common.error')}`)
       setStaff([])
     } finally {
       setLoading(false)
@@ -91,7 +93,7 @@ export default function StaffPage() {
     
     // Validación: password requerido al crear
     if (!editingStaff && !formData.password) {
-      alert('La contraseña es requerida para crear un nuevo empleado')
+      alert(t('staff.passwordRequired'))
       return
     }
 
@@ -157,7 +159,7 @@ export default function StaffPage() {
       console.error('Error saving staff:', error)
       console.error('Error response:', error.response?.data)
       
-      let errorMessage = 'Error al guardar el empleado'
+      let errorMessage = t('staff.saveError')
       
       if (error.response?.data) {
         const data = error.response.data
@@ -230,18 +232,18 @@ export default function StaffPage() {
   const handleDelete = async (id: string) => {
     // Validación: Moderador no puede eliminar su propio perfil
     if (isModerator() && currentUserId === id) {
-      alert('No puedes eliminar tu propio perfil')
+      alert(t('staff.cannotDeleteSelf'))
       return
     }
 
     // Validación: Moderador no puede eliminar administradores
     const staffMember = staff.find(s => s.id === id)
     if (isModerator() && staffMember?.role === 'admin') {
-      alert('No puedes eliminar un administrador')
+      alert(t('staff.cannotDeleteAdmin'))
       return
     }
 
-    if (confirm('¿Estás seguro de eliminar este empleado?')) {
+    if (confirm(t('staff.deleteConfirm'))) {
       try {
         await api.delete(`/staff/${id}`)
         fetchStaff()
@@ -263,36 +265,36 @@ export default function StaffPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Empleados</h1>
+        <h1 className="text-3xl font-bold text-gray-900">{t('staff.title')}</h1>
         <button
           onClick={handleOpenCreateModal}
           className="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700"
         >
-          + Nuevo Empleado
+          {t('staff.newStaff')}
         </button>
       </div>
 
       <div className="bg-white rounded-lg shadow overflow-hidden">
         {staff.length === 0 ? (
           <div className="p-8 text-center text-gray-500">
-            <p className="text-lg mb-2">No hay empleados registrados</p>
-            <p className="text-sm">Haz clic en "+ Nuevo Empleado" para agregar uno</p>
+            <p className="text-lg mb-2">{t('common.loading')}</p>
+            <p className="text-sm">{t('staff.newStaff')}</p>
           </div>
         ) : (
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nombre</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Email</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Teléfono</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.name')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.email')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.phone')}</th>
                 {isSuperAdmin() && (
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rol</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('staff.role')}</th>
                 )}
                 {isSuperAdmin() && (
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Agencia</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('staff.business')}</th>
                 )}
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Estado</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.active')}</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.actions')}</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -318,7 +320,7 @@ export default function StaffPage() {
                           : 'bg-gray-100 text-gray-800'
                       }`}
                     >
-                      {staffMember.role === 'admin' ? 'Administrador' : staffMember.role === 'moderator' ? 'Moderador' : 'Empleado'}
+                      {staffMember.role === 'admin' ? t('roles.admin') : staffMember.role === 'moderator' ? t('roles.moderator') : t('roles.employee')}
                     </span>
                   </td>
                 )}
@@ -342,7 +344,7 @@ export default function StaffPage() {
                         : 'bg-red-100 text-red-800'
                     }`}
                   >
-                    {staffMember.is_active ? 'Activo' : 'Inactivo'}
+                    {staffMember.is_active ? t('common.active') : t('common.inactive')}
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
@@ -352,7 +354,7 @@ export default function StaffPage() {
                       onClick={() => handleEdit(staffMember)}
                       className="text-pink-600 hover:text-pink-900"
                     >
-                      Editar
+                      {t('common.edit')}
                     </button>
                   )}
                   {/* Moderador no puede eliminar su propio perfil ni administradores */}
@@ -361,7 +363,7 @@ export default function StaffPage() {
                       onClick={() => handleDelete(staffMember.id)}
                       className="text-red-600 hover:text-red-900"
                     >
-                      Eliminar
+                      {t('common.delete')}
                     </button>
                   )}
                 </td>
