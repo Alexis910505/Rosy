@@ -119,12 +119,12 @@ export default function CustomersPage() {
       if (isCreating) {
         // Validar que al menos email o phone estén presentes
         if (!formData.email && !formData.phone) {
-          alert('Debe proporcionar al menos un email o teléfono')
+          alert(t('customers.emailOrPhoneRequired'))
           return
         }
         // Validar que la contraseña esté presente al crear
         if (!formData.password) {
-          alert('La contraseña es requerida para crear un cliente')
+          alert(t('customers.passwordRequired'))
           return
         }
         
@@ -142,7 +142,7 @@ export default function CustomersPage() {
         }
         
         await api.post('/customers', payload)
-        alert('Cliente creado exitosamente')
+        alert(t('customers.createdSuccess'))
       } else {
         if (!editingCustomer) return
         
@@ -170,7 +170,7 @@ export default function CustomersPage() {
         }
         
         await api.patch(`/customers/${editingCustomer.id}`, payload)
-        alert('Cliente actualizado exitosamente')
+        alert(t('customers.updatedSuccess'))
       }
       
       setShowModal(false)
@@ -179,7 +179,7 @@ export default function CustomersPage() {
       fetchCustomers()
     } catch (error: any) {
       console.error('Error saving customer:', error)
-      alert(error.response?.data?.message || `Error al ${isCreating ? 'crear' : 'actualizar'} el cliente`)
+      alert(error.response?.data?.message || (isCreating ? t('customers.saveErrorCreate') : t('customers.saveErrorUpdate')))
     }
   }
 
@@ -236,9 +236,9 @@ export default function CustomersPage() {
       <div className="bg-white rounded-lg shadow overflow-hidden">
         {customers.length === 0 ? (
           <div className="p-8 text-center text-gray-500">
-            <p className="text-lg">{t('common.loading')}</p>
+            <p className="text-lg">{t('customers.noCustomers')}</p>
             {isSuperAdmin() && !selectedBusiness && (
-              <p className="text-sm mt-2">{t('common.filter')}</p>
+              <p className="text-sm mt-2">{t('customers.selectBusinessToView')}</p>
             )}
           </div>
         ) : (
@@ -260,13 +260,13 @@ export default function CustomersPage() {
                   </th>
                 )}
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Tipo
+                  {t('customers.type')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                   {t('common.active')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Fecha
+                  {t('customers.date')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                   {t('common.actions')}
@@ -363,7 +363,7 @@ export default function CustomersPage() {
                     className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 bg-white text-gray-900"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder={t('common.filter')}
+                    placeholder={t('customers.optional')}
                   />
                 </div>
                 {isCreating && (

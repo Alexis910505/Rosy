@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 import { useRouter, useParams } from 'next/navigation'
 import api from '@/lib/api'
 
@@ -37,6 +38,7 @@ interface Service {
 }
 
 export default function BusinessDetailPage() {
+  const t = useTranslations()
   const router = useRouter()
   const params = useParams()
   const businessId = params.id as string
@@ -75,7 +77,7 @@ export default function BusinessDetailPage() {
       setAllServices(allServicesRes.data || [])
     } catch (error) {
       console.error('Error fetching data:', error)
-      alert('Error al cargar los datos')
+      alert(t('businesses.loadDataError'))
     } finally {
       setLoading(false)
     }
@@ -86,16 +88,14 @@ export default function BusinessDetailPage() {
       await api.post(`/admin/businesses/${businessId}/staff/${staffId}`)
       setShowAssignStaffModal(false)
       fetchData()
-      alert('Trabajador asignado exitosamente')
+      alert(t('businesses.assignStaffSuccess'))
     } catch (error: any) {
-      alert(error.response?.data?.message || 'Error al asignar trabajador')
+      alert(error.response?.data?.message || t('businesses.assignStaffError'))
     }
   }
 
   const handleUnassignStaff = async (staffId: string) => {
-    alert(
-      'No se puede desasignar un trabajador directamente. Para removerlo de esta agencia, debes eliminarlo desde la gestión de trabajadores o reasignarlo a otra agencia desde la página de gestión de esa agencia.',
-    )
+    alert(t('businesses.cannotUnassignStaff'))
   }
 
   const handleAssignService = async (serviceId: string) => {
@@ -103,20 +103,20 @@ export default function BusinessDetailPage() {
       await api.post(`/admin/businesses/${businessId}/services/${serviceId}`)
       setShowAssignServiceModal(false)
       fetchData()
-      alert('Servicio asignado exitosamente')
+      alert(t('businesses.assignServiceSuccess'))
     } catch (error: any) {
-      alert(error.response?.data?.message || 'Error al asignar servicio')
+      alert(error.response?.data?.message || t('businesses.assignServiceError'))
     }
   }
 
   const handleUnassignService = async (serviceId: string) => {
-    if (!confirm('¿Estás seguro de desasignar este servicio?')) return
+    if (!confirm(t('businesses.unassignConfirm'))) return
     try {
       await api.delete(`/admin/businesses/${businessId}/services/${serviceId}`)
       fetchData()
-      alert('Servicio desasignado exitosamente')
+      alert(t('businesses.unassignServiceSuccess'))
     } catch (error: any) {
-      alert(error.response?.data?.message || 'Error al desasignar servicio')
+      alert(error.response?.data?.message || t('businesses.unassignServiceError'))
     }
   }
 
@@ -139,12 +139,12 @@ export default function BusinessDetailPage() {
   if (!business) {
     return (
       <div className="p-6">
-        <div className="text-red-600">Agencia no encontrada</div>
+        <div className="text-red-600">{t('businesses.businessNotFound')}</div>
         <button
           onClick={() => router.push('/dashboard/businesses')}
           className="mt-4 text-blue-600 hover:text-blue-900"
         >
-          ← Volver a agencias
+          {t('businesses.backToBusinesses')}
         </button>
       </div>
     )
@@ -157,7 +157,7 @@ export default function BusinessDetailPage() {
           onClick={() => router.push('/dashboard/businesses')}
           className="text-blue-600 hover:text-blue-900 mb-4"
         >
-          ← Volver a agencias
+          {t('businesses.backToBusinesses')}
         </button>
         <div className="flex items-center space-x-4">
           {business.logo_url && (
@@ -170,7 +170,7 @@ export default function BusinessDetailPage() {
           <div>
             <h1 className="text-3xl font-bold text-gray-900">{business.name}</h1>
             <p className="text-gray-600">{business.email}</p>
-            <p className="text-sm text-gray-500">Código: {business.code}</p>
+            <p className="text-sm text-gray-500">{t('businesses.code')} {business.code}</p>
           </div>
         </div>
       </div>
@@ -186,7 +186,7 @@ export default function BusinessDetailPage() {
                 : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
             }`}
           >
-            Trabajadores ({staff.length})
+            {t('businesses.staffTab')} ({staff.length})
           </button>
           <button
             onClick={() => setActiveTab('services')}
@@ -196,7 +196,7 @@ export default function BusinessDetailPage() {
                 : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
             }`}
           >
-            Servicios ({services.length})
+            {t('businesses.servicesTab')} ({services.length})
           </button>
         </nav>
       </div>
@@ -205,38 +205,38 @@ export default function BusinessDetailPage() {
       {activeTab === 'staff' && (
         <div>
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-semibold text-gray-900">Trabajadores</h2>
+            <h2 className="text-xl font-semibold text-gray-900">{t('businesses.staffTab')}</h2>
             <button
               onClick={() => setShowAssignStaffModal(true)}
               className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 py-2 rounded-lg hover:from-pink-600 hover:to-purple-600 transition-all"
             >
-              + Asignar Trabajador
+              {t('businesses.assignStaff')}
             </button>
           </div>
 
           <div className="bg-white rounded-lg shadow overflow-hidden">
             {staff.length === 0 ? (
               <div className="p-8 text-center text-gray-500">
-                No hay trabajadores asignados a esta agencia
+                {t('businesses.noStaffAssigned')}
               </div>
             ) : (
               <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Nombre
+                      {t('common.name')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Email
+                      {t('common.email')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Teléfono
+                      {t('common.phone')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Estado
+                      {t('businesses.status')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Acciones
+                      {t('common.actions')}
                     </th>
                   </tr>
                 </thead>
@@ -260,16 +260,16 @@ export default function BusinessDetailPage() {
                               : 'bg-red-100 text-red-800'
                           }`}
                         >
-                          {member.is_active ? 'Activo' : 'Inactivo'}
+                          {member.is_active ? t('common.active') : t('common.inactive')}
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <button
                           onClick={() => router.push(`/dashboard/staff`)}
                           className="text-blue-600 hover:text-blue-900"
-                          title="Gestionar desde la página de trabajadores"
+                          title={t('businesses.manageFromStaffPage')}
                         >
-                          Ver detalles
+                          {t('businesses.viewDetails')}
                         </button>
                       </td>
                     </tr>
@@ -285,41 +285,41 @@ export default function BusinessDetailPage() {
       {activeTab === 'services' && (
         <div>
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-semibold text-gray-900">Servicios</h2>
+            <h2 className="text-xl font-semibold text-gray-900">{t('businesses.servicesTab')}</h2>
             <button
               onClick={() => setShowAssignServiceModal(true)}
               className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 py-2 rounded-lg hover:from-pink-600 hover:to-purple-600 transition-all"
             >
-              + Asignar Servicio
+              {t('businesses.assignService')}
             </button>
           </div>
 
           <div className="bg-white rounded-lg shadow overflow-hidden">
             {services.length === 0 ? (
               <div className="p-8 text-center text-gray-500">
-                No hay servicios asignados a esta agencia
+                {t('businesses.noServicesAssigned')}
               </div>
             ) : (
               <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Nombre
+                      {t('common.name')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Precio
+                      {t('services.price')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Duración
+                      {t('services.duration')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Categoría
+                      {t('services.category')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Estado
+                      {t('businesses.status')}
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                      Acciones
+                      {t('common.actions')}
                     </th>
                   </tr>
                 </thead>
@@ -349,7 +349,7 @@ export default function BusinessDetailPage() {
                               : 'bg-red-100 text-red-800'
                           }`}
                         >
-                          {service.is_active ? 'Activo' : 'Inactivo'}
+                          {service.is_active ? t('common.active') : t('common.inactive')}
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -357,7 +357,7 @@ export default function BusinessDetailPage() {
                           onClick={() => handleUnassignService(service.id)}
                           className="text-red-600 hover:text-red-900"
                         >
-                          Desasignar
+                          {t('businesses.unassign')}
                         </button>
                       </td>
                     </tr>
@@ -373,10 +373,10 @@ export default function BusinessDetailPage() {
       {showAssignStaffModal && (
         <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
           <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
-            <h3 className="text-lg font-medium text-gray-900 mb-4">Asignar Trabajador</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-4">{t('businesses.assignStaffModal')}</h3>
             <div className="max-h-96 overflow-y-auto">
               {availableStaff.length === 0 ? (
-                <p className="text-gray-500">No hay trabajadores disponibles para asignar</p>
+                <p className="text-gray-500">{t('businesses.noStaffAvailable')}</p>
               ) : (
                 <div className="space-y-2">
                   {availableStaff.map((member) => (
@@ -389,7 +389,7 @@ export default function BusinessDetailPage() {
                       <div className="text-sm text-gray-500">{member.email}</div>
                       {member.business && (
                         <div className="text-xs text-gray-400">
-                          Actualmente en: {member.business.name}
+                          {t('businesses.currentlyIn')} {member.business.name}
                         </div>
                       )}
                     </div>
@@ -402,7 +402,7 @@ export default function BusinessDetailPage() {
                 onClick={() => setShowAssignStaffModal(false)}
                 className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300"
               >
-                Cancelar
+                {t('common.cancel')}
               </button>
             </div>
           </div>
@@ -413,10 +413,10 @@ export default function BusinessDetailPage() {
       {showAssignServiceModal && (
         <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
           <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
-            <h3 className="text-lg font-medium text-gray-900 mb-4">Asignar Servicio</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-4">{t('businesses.assignServiceModal')}</h3>
             <div className="max-h-96 overflow-y-auto">
               {availableServices.length === 0 ? (
-                <p className="text-gray-500">No hay servicios disponibles para asignar</p>
+                <p className="text-gray-500">{t('businesses.noServicesAvailable')}</p>
               ) : (
                 <div className="space-y-2">
                   {availableServices.map((service) => (
@@ -431,11 +431,11 @@ export default function BusinessDetailPage() {
                       </div>
                       {service.business && (
                         <div className="text-xs text-gray-400">
-                          Actualmente en: {service.business.name}
+                          {t('businesses.currentlyIn')} {service.business.name}
                         </div>
                       )}
                       {!service.business && (
-                        <div className="text-xs text-blue-600">Servicio global</div>
+                        <div className="text-xs text-blue-600">{t('businesses.globalService')}</div>
                       )}
                     </div>
                   ))}
@@ -447,7 +447,7 @@ export default function BusinessDetailPage() {
                 onClick={() => setShowAssignServiceModal(false)}
                 className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300"
               >
-                Cancelar
+                {t('common.cancel')}
               </button>
             </div>
           </div>

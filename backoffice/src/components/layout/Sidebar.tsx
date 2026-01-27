@@ -24,7 +24,7 @@ export default function Sidebar() {
 
   const superAdminNavigation = [
     { name: t('dashboard.businesses'), href: '/dashboard/businesses', icon: '🏢' },
-    { name: 'Recursos', href: '/dashboard/businesses/resources', icon: '🔧' },
+    { name: t('common.resources'), href: '/dashboard/businesses/resources', icon: '🔧' },
   ]
 
   return (

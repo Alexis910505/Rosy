@@ -106,7 +106,7 @@ export default function StaffPage() {
     try {
       // Validar que si es super_admin, se haya seleccionado una agencia
       if (isSuperAdmin() && !editingStaff && !formData.business_id) {
-        alert('Debes seleccionar una agencia para crear el empleado')
+        alert(t('staff.businessRequired'))
         return
       }
 
@@ -249,7 +249,7 @@ export default function StaffPage() {
         fetchStaff()
       } catch (error: any) {
         console.error('Error deleting staff:', error)
-        alert(error.response?.data?.message || 'Error al eliminar el empleado')
+        alert(error.response?.data?.message || t('staff.deleteError'))
       }
     }
   }
@@ -277,8 +277,8 @@ export default function StaffPage() {
       <div className="bg-white rounded-lg shadow overflow-hidden">
         {staff.length === 0 ? (
           <div className="p-8 text-center text-gray-500">
-            <p className="text-lg mb-2">{t('common.loading')}</p>
-            <p className="text-sm">{t('staff.newStaff')}</p>
+            <p className="text-lg mb-2">{t('staff.noStaff')}</p>
+            <p className="text-sm">{t('staff.clickToAdd')}</p>
           </div>
         ) : (
           <table className="min-w-full divide-y divide-gray-200">
@@ -439,7 +439,7 @@ export default function StaffPage() {
                     value={formData.business_id}
                     onChange={(e) => setFormData({ ...formData, business_id: e.target.value })}
                   >
-                    <option value="">-- {t('common.filter')} --</option>
+                    <option value="">{t('staff.selectBusiness')}</option>
                     {businesses.map((business) => (
                       <option key={business.id} value={business.id}>
                         {business.name} ({business.code})

@@ -373,7 +373,7 @@ export default function BusinessesPage() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
-                    placeholder="email@agencia.com"
+                    placeholder={t('businesses.emailPlaceholder')}
                   />
                 </div>
                 <div>
@@ -393,7 +393,7 @@ export default function BusinessesPage() {
                         ? 'border-green-300 focus:ring-green-500 focus:border-green-500'
                         : 'border-gray-300 focus:ring-pink-500 focus:border-pink-500'
                     }`}
-                    placeholder="maria-salon"
+                    placeholder={t('businesses.codePlaceholder')}
                   />
                   {codeValidation.checking && (
                     <p className="mt-1 text-xs text-yellow-600 flex items-center">
@@ -423,7 +423,7 @@ export default function BusinessesPage() {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
-                    placeholder="+1234567890"
+                    placeholder={t('businesses.phonePlaceholder')}
                   />
                 </div>
                 <div>

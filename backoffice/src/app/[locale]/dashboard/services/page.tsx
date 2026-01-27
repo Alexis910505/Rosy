@@ -329,7 +329,7 @@ export default function ServicesPage() {
                         )}
                       </div>
                     ) : (
-                      <span className="text-gray-400 italic">Sin agencia</span>
+                      <span className="text-gray-400 italic">{t('customers.noAgency')}</span>
                     )}
                   </td>
                 )}

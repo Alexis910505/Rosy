@@ -154,10 +154,10 @@ export default function AppointmentsPage() {
                       </div>
                       <div className="text-sm text-gray-600 space-y-1">
                         <p>
-                          <span className="font-medium">{t('appointments.customer')}:</span> {appointment.user?.name || 'N/A'}
+                          <span className="font-medium">{t('appointments.customer')}:</span> {appointment.user?.name || t('customers.notAvailable')}
                         </p>
                         <p>
-                          <span className="font-medium">{t('appointments.staff')}:</span> {appointment.staff?.name || 'N/A'}
+                          <span className="font-medium">{t('appointments.staff')}:</span> {appointment.staff?.name || t('customers.notAvailable')}
                         </p>
                         <p>
                           <span className="font-medium">{t('appointments.total')}:</span> ${appointment.total_price.toFixed(2)}

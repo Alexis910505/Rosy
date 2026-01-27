@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { useAuthStore } from '@/store/authStore'
@@ -44,6 +45,7 @@ interface Service {
 }
 
 export default function BusinessResourcesPage() {
+  const t = useTranslations()
   const router = useRouter()
   const { isSuperAdmin, businessId, isAdmin, isModerator } = useAuthStore()
   const isCurrentUserSuperAdmin = isSuperAdmin()
@@ -97,7 +99,7 @@ export default function BusinessResourcesPage() {
       setBusinesses(Array.isArray(response.data) ? response.data : response.data.data || [])
     } catch (error) {
       console.error('Error fetching businesses:', error)
-      alert('Error al cargar las agencias')
+      alert(t('businesses.loadBusinessesError'))
     } finally {
       setLoading(false)
     }
@@ -162,7 +164,7 @@ export default function BusinessResourcesPage() {
         setUserBusiness(business)
         setSelectedBusiness(business)
       } else {
-        alert('Error al cargar la información de la agencia')
+        alert(t('businesses.loadBusinessError'))
       }
     } finally {
       setLoading(false)
@@ -324,7 +326,7 @@ export default function BusinessResourcesPage() {
       }
     } catch (error) {
       console.error('Error fetching business resources:', error)
-      alert('Error al cargar los recursos de la agencia')
+      alert(t('businesses.loadResourcesError'))
     }
   }
 
@@ -344,7 +346,7 @@ export default function BusinessResourcesPage() {
       fetchAllResources()
       alert('Trabajador asignado exitosamente')
     } catch (error: any) {
-      alert(error.response?.data?.message || 'Error al asignar trabajador')
+      alert(error.response?.data?.message || t('businesses.assignStaffError'))
     }
   }
 
@@ -360,7 +362,7 @@ export default function BusinessResourcesPage() {
       alert('Trabajador eliminado exitosamente')
     } catch (error: any) {
       console.error('Error unassigning staff:', error)
-      const errorMessage = error.response?.data?.message || error.response?.data?.error || 'Error al eliminar trabajador'
+      const errorMessage = error.response?.data?.message || error.response?.data?.error || t('businesses.removeStaffError')
       alert(errorMessage)
     }
   }
@@ -381,7 +383,7 @@ export default function BusinessResourcesPage() {
       alert('Servicio desasignado exitosamente')
     } catch (error: any) {
       console.error('Error unassigning service:', error)
-      const errorMessage = error.response?.data?.message || error.response?.data?.error || 'Error al desasignar servicio'
+      const errorMessage = error.response?.data?.message || error.response?.data?.error || t('businesses.unassignServiceError')
       alert(errorMessage)
     }
   }
@@ -406,7 +408,7 @@ export default function BusinessResourcesPage() {
       console.error('Error assigning service:', error)
       console.error('Error response:', error.response?.data)
       
-      let errorMessage = 'Error al asignar servicio'
+      let errorMessage = t('businesses.assignServiceError')
       
       if (error.response?.data) {
         const data = error.response.data
@@ -443,7 +445,7 @@ export default function BusinessResourcesPage() {
       alert('Servicio vinculado al trabajador exitosamente')
     } catch (error: any) {
       console.error('Error assigning service to staff:', error)
-      const errorMessage = error.response?.data?.message || 'Error al vincular servicio al trabajador'
+      const errorMessage = error.response?.data?.message || t('businesses.linkServiceError')
       alert(errorMessage)
     }
   }
@@ -475,7 +477,7 @@ export default function BusinessResourcesPage() {
       alert('Servicio desvinculado del trabajador exitosamente')
     } catch (error: any) {
       console.error('Error unassigning service from staff:', error)
-      const errorMessage = error.response?.data?.message || 'Error al desvincular servicio del trabajador'
+      const errorMessage = error.response?.data?.message || t('businesses.unlinkServiceError')
       alert(errorMessage)
     }
   }

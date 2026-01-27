@@ -147,7 +147,7 @@ export default function TimeOffsPage() {
             {timeOffs.map((timeOff) => (
               <tr key={timeOff.id}>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                  {timeOff.staff?.name || 'N/A'}
+                  {timeOff.staff?.name || t('customers.notAvailable')}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                   {new Date(timeOff.start_date).toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US')}
