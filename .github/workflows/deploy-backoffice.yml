@@ -140,7 +140,13 @@ jobs:
         if: always() && steps.check-vercel.outputs.skip != 'true'
         run: |
           if [ "${{ steps.deploy-vercel.outcome }}" == "success" ]; then
-            echo "✅ Deploy a Vercel completado exitosamente"
+            echo "✅ Deploy a Vercel completado exitosamente" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "### 🎉 Estado del Deploy" >> $GITHUB_STEP_SUMMARY
+            echo "✅ **Deploy exitoso a Vercel**" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "El proyecto se ha desplegado correctamente en Vercel." >> $GITHUB_STEP_SUMMARY
+            echo "Revisa el dashboard de Vercel para ver la URL de producción." >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ Deploy a Vercel falló" >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
