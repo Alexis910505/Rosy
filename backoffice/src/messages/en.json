@@ -58,13 +58,23 @@
     "businesses": "Businesses",
     "workingHours": "Working Hours",
     "timeOffs": "Time Offs",
-    "statistics": "Statistics"
+    "statistics": "Statistics",
+    "todayAppointments": "Today's Appointments",
+    "totalAppointments": "Total Appointments",
+    "quickAccess": "Quick Access",
+    "manageServices": "Manage Services",
+    "manageStaff": "Manage Staff",
+    "viewCalendar": "View Calendar",
+    "workingHoursTitle": "Working Hours",
+    "todayAppointmentsTitle": "Today's Appointments",
+    "noAppointmentsToday": "No appointments scheduled for today"
   },
   "services": {
     "title": "Services",
     "createService": "Create Service",
     "editService": "Edit Service",
     "deleteService": "Delete Service",
+    "newService": "+ New Service",
     "serviceName": "Service Name",
     "description": "Description",
     "price": "Price",
@@ -72,14 +82,18 @@
     "category": "Category",
     "deleteConfirm": "Are you sure you want to delete this service?",
     "nameRequired": "Name is required",
-    "priceRequired": "Price is required",
-    "durationRequired": "Duration is required"
+    "priceRequired": "Price must be a valid number greater than or equal to 0",
+    "durationRequired": "Duration must be a valid number greater than or equal to 1",
+    "saveError": "Error saving service",
+    "loadError": "Error loading services",
+    "deleteError": "Error deleting service"
   },
   "staff": {
     "title": "Staff",
     "createStaff": "Create Staff",
     "editStaff": "Edit Staff",
     "deleteStaff": "Delete Staff",
+    "newStaff": "+ New Staff",
     "deleteConfirm": "Are you sure you want to delete this staff member?",
     "passwordRequired": "Password is required to create a new staff member",
     "newPassword": "New Password (leave empty to not change)",
@@ -87,19 +101,26 @@
     "cannotDeleteAdmin": "You cannot delete an administrator",
     "cannotDeleteSelf": "You cannot delete your own profile",
     "role": "Role",
-    "business": "Business"
+    "business": "Business",
+    "loadError": "Error loading staff",
+    "saveError": "Error saving staff member",
+    "deleteError": "Error deleting staff member"
   },
   "customers": {
     "title": "Customers",
     "createCustomer": "Create Customer",
     "editCustomer": "Edit Customer",
     "deleteCustomer": "Delete Customer",
+    "newCustomer": "+ New Customer",
     "deleteConfirm": "Are you sure you want to delete this customer?",
     "newPassword": "New Password (optional)",
     "passwordPlaceholder": "Leave empty to not change",
     "passwordMinLength": "Minimum 6 characters",
     "temporary": "Temporary",
-    "registered": "Registered"
+    "registered": "Registered",
+    "loadError": "Error loading customers",
+    "saveError": "Error saving customer",
+    "deleteError": "Error deleting customer"
   },
   "appointments": {
     "title": "Appointments",

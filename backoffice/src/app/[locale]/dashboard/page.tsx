@@ -1,10 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/routing'
 import api from '@/lib/api'
-import Link from 'next/link'
 
 export default function DashboardPage() {
+  const t = useTranslations()
   const [stats, setStats] = useState({
     appointments: 0,
     services: 0,
@@ -44,7 +46,7 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-900 mb-6">Dashboard</h1>
+      <h1 className="text-3xl font-bold text-gray-900 mb-6">{t('dashboard.title')}</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <div className="bg-white rounded-lg shadow p-6">
@@ -55,7 +57,7 @@ export default function DashboardPage() {
               </svg>
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Citas Hoy</p>
+              <p className="text-sm font-medium text-gray-600">{t('dashboard.todayAppointments')}</p>
               <p className="text-2xl font-semibold text-gray-900">{stats.todayAppointments}</p>
             </div>
           </div>
@@ -69,7 +71,7 @@ export default function DashboardPage() {
               </svg>
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Total Citas</p>
+              <p className="text-sm font-medium text-gray-600">{t('dashboard.totalAppointments')}</p>
               <p className="text-2xl font-semibold text-gray-900">{stats.appointments}</p>
             </div>
           </div>
@@ -83,7 +85,7 @@ export default function DashboardPage() {
               </svg>
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Servicios</p>
+              <p className="text-sm font-medium text-gray-600">{t('dashboard.services')}</p>
               <p className="text-2xl font-semibold text-gray-900">{stats.services}</p>
             </div>
           </div>
@@ -97,7 +99,7 @@ export default function DashboardPage() {
               </svg>
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Empleados</p>
+              <p className="text-sm font-medium text-gray-600">{t('dashboard.staff')}</p>
               <p className="text-2xl font-semibold text-gray-900">{stats.staff}</p>
             </div>
           </div>
@@ -106,26 +108,26 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Accesos Rápidos</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('dashboard.quickAccess')}</h2>
           <div className="space-y-2">
             <Link href="/dashboard/services" className="block text-pink-600 hover:text-pink-700">
-              → Gestionar Servicios
+              → {t('dashboard.manageServices')}
             </Link>
             <Link href="/dashboard/staff" className="block text-pink-600 hover:text-pink-700">
-              → Gestionar Empleados
+              → {t('dashboard.manageStaff')}
             </Link>
             <Link href="/dashboard/appointments" className="block text-pink-600 hover:text-pink-700">
-              → Ver Agenda
+              → {t('dashboard.viewCalendar')}
             </Link>
             <Link href="/dashboard/working-hours" className="block text-pink-600 hover:text-pink-700">
-              → Horarios de Trabajo
+              → {t('dashboard.workingHoursTitle')}
             </Link>
           </div>
         </div>
 
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Citas de Hoy</h2>
-          <p className="text-gray-600">No hay citas programadas para hoy</p>
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">{t('dashboard.todayAppointmentsTitle')}</h2>
+          <p className="text-gray-600">{t('dashboard.noAppointmentsToday')}</p>
         </div>
       </div>
     </div>

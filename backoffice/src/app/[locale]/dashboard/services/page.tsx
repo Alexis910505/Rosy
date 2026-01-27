@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import api from '@/lib/api'
 import { useAuthStore } from '@/store/authStore'
 
@@ -27,6 +28,7 @@ type SortColumn = 'name' | 'price' | 'duration_min' | 'category' | null
 type SortDirection = 'asc' | 'desc'
 
 export default function ServicesPage() {
+  const t = useTranslations()
   const { isSuperAdmin } = useAuthStore()
   const isCurrentUserSuperAdmin = isSuperAdmin()
   const [services, setServices] = useState<Service[]>([])
@@ -73,19 +75,19 @@ export default function ServicesPage() {
     
     // Validar campos requeridos
     if (!formData.name.trim()) {
-      alert('El nombre es requerido')
+      alert(t('services.nameRequired'))
       return
     }
     
     const price = parseFloat(formData.price)
     if (isNaN(price) || price < 0) {
-      alert('El precio debe ser un número válido mayor o igual a 0')
+      alert(t('services.priceRequired'))
       return
     }
     
     const duration = parseInt(formData.duration_min)
     if (isNaN(duration) || duration < 1) {
-      alert('La duración debe ser un número válido mayor o igual a 1')
+      alert(t('services.durationRequired'))
       return
     }
     
@@ -120,7 +122,7 @@ export default function ServicesPage() {
       console.error('Error saving service:', error)
       console.error('Error response:', error.response?.data)
       
-      let errorMessage = 'Error al guardar el servicio'
+      let errorMessage = t('services.saveError')
       
       if (error.response?.data) {
         // Manejar errores de validación de NestJS
@@ -170,7 +172,7 @@ export default function ServicesPage() {
   }
 
   const handleDelete = async (id: string) => {
-    if (confirm('¿Estás seguro de eliminar este servicio?')) {
+    if (confirm(t('services.deleteConfirm'))) {
       try {
         await api.delete(`/services/${id}`)
         fetchServices()
@@ -241,7 +243,7 @@ export default function ServicesPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Servicios</h1>
+        <h1 className="text-3xl font-bold text-gray-900">{t('services.title')}</h1>
         <button
           onClick={() => {
             resetForm()
@@ -250,7 +252,7 @@ export default function ServicesPage() {
           }}
           className="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700"
         >
-          + Nuevo Servicio
+          {t('services.newService')}
         </button>
       </div>
 
@@ -263,7 +265,7 @@ export default function ServicesPage() {
                 onClick={() => handleSort('name')}
               >
                 <div className="flex items-center">
-                  Nombre
+                  {t('common.name')}
                   {getSortIcon('name')}
                 </div>
               </th>
@@ -272,7 +274,7 @@ export default function ServicesPage() {
                 onClick={() => handleSort('price')}
               >
                 <div className="flex items-center">
-                  Precio
+                  {t('services.price')}
                   {getSortIcon('price')}
                 </div>
               </th>
@@ -281,7 +283,7 @@ export default function ServicesPage() {
                 onClick={() => handleSort('duration_min')}
               >
                 <div className="flex items-center">
-                  Duración
+                  {t('services.duration')}
                   {getSortIcon('duration_min')}
                 </div>
               </th>
@@ -290,15 +292,15 @@ export default function ServicesPage() {
                 onClick={() => handleSort('category')}
               >
                 <div className="flex items-center">
-                  Categoría
+                  {t('services.category')}
                   {getSortIcon('category')}
                 </div>
               </th>
               {isCurrentUserSuperAdmin && (
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Agencia</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('staff.business')}</th>
               )}
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Estado</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.active')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.actions')}</th>
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
@@ -339,7 +341,7 @@ export default function ServicesPage() {
                         : 'bg-red-100 text-red-800'
                     }`}
                   >
-                    {service.is_active ? 'Activo' : 'Inactivo'}
+                    {service.is_active ? t('common.active') : t('common.inactive')}
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
@@ -347,13 +349,13 @@ export default function ServicesPage() {
                     onClick={() => handleEdit(service)}
                     className="text-pink-600 hover:text-pink-900"
                   >
-                    Editar
+                    {t('common.edit')}
                   </button>
                   <button
                     onClick={() => handleDelete(service.id)}
                     className="text-red-600 hover:text-red-900"
                   >
-                    Eliminar
+                    {t('common.delete')}
                   </button>
                 </td>
               </tr>
@@ -366,11 +368,11 @@ export default function ServicesPage() {
         <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
           <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <h3 className="text-lg font-bold text-gray-900 mb-4">
-              {editingService ? 'Editar Servicio' : 'Nuevo Servicio'}
+              {editingService ? t('services.editService') : t('services.createService')}
             </h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Nombre</label>
+                <label className="block text-sm font-medium text-gray-700">{t('services.serviceName')}</label>
                 <input
                   type="text"
                   required
@@ -380,7 +382,7 @@ export default function ServicesPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Descripción</label>
+                <label className="block text-sm font-medium text-gray-700">{t('services.description')}</label>
                 <textarea
                   className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 resize-none"
                   value={formData.description}
@@ -388,7 +390,7 @@ export default function ServicesPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Precio</label>
+                <label className="block text-sm font-medium text-gray-700">{t('services.price')}</label>
                 <input
                   type="number"
                   step="0.01"
@@ -399,7 +401,7 @@ export default function ServicesPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Duración (minutos)</label>
+                <label className="block text-sm font-medium text-gray-700">{t('services.duration')}</label>
                 <input
                   type="number"
                   required
@@ -409,7 +411,7 @@ export default function ServicesPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Categoría</label>
+                <label className="block text-sm font-medium text-gray-700">{t('services.category')}</label>
                 <input
                   type="text"
                   className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
@@ -424,14 +426,14 @@ export default function ServicesPage() {
                   checked={formData.is_active}
                   onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
                 />
-                <label className="ml-2 block text-sm text-gray-700">Activo</label>
+                <label className="ml-2 block text-sm text-gray-700">{t('common.active')}</label>
               </div>
               <div className="flex space-x-2">
                 <button
                   type="submit"
                   className="flex-1 bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700"
                 >
-                  Guardar
+                  {t('common.save')}
                 </button>
                 <button
                   type="button"
@@ -442,7 +444,7 @@ export default function ServicesPage() {
                   }}
                   className="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400"
                 >
-                  Cancelar
+                  {t('common.cancel')}
                 </button>
               </div>
             </form>
