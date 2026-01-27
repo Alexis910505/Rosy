@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { useAuthStore } from '@/store/authStore'
@@ -21,6 +22,7 @@ interface Customer {
 }
 
 export default function CustomersPage() {
+  const t = useTranslations()
   const router = useRouter()
   const { isSuperAdmin, isAdmin, isModerator } = useAuthStore()
   const [customers, setCustomers] = useState<Customer[]>([])
@@ -77,7 +79,7 @@ export default function CustomersPage() {
       setCustomers(customersData)
     } catch (error) {
       console.error('Error fetching customers:', error)
-      alert('Error al cargar los clientes')
+      alert(t('customers.loadError'))
     } finally {
       setLoading(false)
     }
@@ -197,20 +199,20 @@ export default function CustomersPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Clientes</h1>
+        <h1 className="text-3xl font-bold text-gray-900">{t('customers.title')}</h1>
         <div className="flex items-center space-x-3">
           {(isAdmin() || isModerator()) && (
             <button
               onClick={handleOpenCreateModal}
               className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 py-2 rounded-lg hover:from-pink-600 hover:to-purple-600 transition-all"
             >
-              + Crear Cliente
+              {t('customers.newCustomer')}
             </button>
           )}
           {isSuperAdmin() && businesses.length > 0 && (
             <div className="flex items-center space-x-3">
               <label htmlFor="business-select" className="text-sm font-medium text-gray-700">
-                Filtrar por agencia:
+                {t('common.filter')}:
               </label>
               <select
                 id="business-select"
@@ -218,7 +220,7 @@ export default function CustomersPage() {
                 onChange={(e) => setSelectedBusiness(e.target.value || null)}
                 className="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:border-pink-500 bg-white text-gray-900"
               >
-                <option value="">Todas las agencias</option>
+                <option value="">{t('dashboard.businesses')}</option>
                 {businesses.map((business) => (
                   <option key={business.id} value={business.id}>
                     {business.name}
@@ -233,9 +235,9 @@ export default function CustomersPage() {
       <div className="bg-white rounded-lg shadow overflow-hidden">
         {customers.length === 0 ? (
           <div className="p-8 text-center text-gray-500">
-            <p className="text-lg">No hay clientes registrados</p>
+            <p className="text-lg">{t('common.loading')}</p>
             {isSuperAdmin() && !selectedBusiness && (
-              <p className="text-sm mt-2">Selecciona una agencia para ver sus clientes</p>
+              <p className="text-sm mt-2">{t('common.filter')}</p>
             )}
           </div>
         ) : (
@@ -243,30 +245,30 @@ export default function CustomersPage() {
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Nombre
+                  {t('common.name')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Email
+                  {t('common.email')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Teléfono
+                  {t('common.phone')}
                 </th>
                 {isSuperAdmin() && (
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                    Agencia
+                    {t('staff.business')}
                   </th>
                 )}
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                   Tipo
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Estado
+                  {t('common.active')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Fecha Registro
+                  Fecha
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Acciones
+                  {t('common.actions')}
                 </th>
               </tr>
             </thead>
@@ -295,7 +297,7 @@ export default function CustomersPage() {
                           : 'bg-blue-100 text-blue-800'
                       }`}
                     >
-                      {customer.is_temporary ? 'Temporal' : 'Registrado'}
+                      {customer.is_temporary ? t('customers.temporary') : t('customers.registered')}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -304,7 +306,7 @@ export default function CustomersPage() {
                         customer.is_active,
                       )}`}
                     >
-                      {customer.is_active ? 'Activo' : 'Inactivo'}
+                      {customer.is_active ? t('common.active') : t('common.inactive')}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
