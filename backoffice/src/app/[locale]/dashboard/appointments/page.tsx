@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations, useLocale } from 'next-intl'
 import { format } from 'date-fns'
 import api from '@/lib/api'
 
@@ -16,6 +17,8 @@ interface Appointment {
 }
 
 export default function AppointmentsPage() {
+  const t = useTranslations()
+  const locale = useLocale()
   const [appointments, setAppointments] = useState<Appointment[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0])
@@ -71,13 +74,13 @@ export default function AppointmentsPage() {
   const getStatusLabel = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'Pendiente'
+        return t('appointments.pending')
       case 'confirmed':
-        return 'Confirmada'
+        return t('appointments.confirmed')
       case 'completed':
-        return 'Completada'
+        return t('appointments.completed')
       case 'cancelled':
-        return 'Cancelada'
+        return t('appointments.cancelled')
       default:
         return status
     }
@@ -85,26 +88,12 @@ export default function AppointmentsPage() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString + 'T00:00:00')
-    const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
-    const months = [
-      'enero',
-      'febrero',
-      'marzo',
-      'abril',
-      'mayo',
-      'junio',
-      'julio',
-      'agosto',
-      'septiembre',
-      'octubre',
-      'noviembre',
-      'diciembre',
-    ]
-    const dayName = days[date.getDay()]
-    const day = date.getDate()
-    const month = months[date.getMonth()]
-    const year = date.getFullYear()
-    return `${dayName}, ${day} de ${month} de ${year}`
+    return date.toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
   }
 
   if (loading) {
@@ -118,10 +107,10 @@ export default function AppointmentsPage() {
   return (
     <div>
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Agenda</h1>
+        <h1 className="text-3xl font-bold text-gray-900">{t('appointments.title')}</h1>
         <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-3 w-full sm:w-auto">
           <label htmlFor="date-select" className="text-sm font-medium text-gray-700 whitespace-nowrap">
-            Seleccionar fecha:
+            {t('appointments.selectDate')}
           </label>
           <input
             id="date-select"
@@ -141,7 +130,7 @@ export default function AppointmentsPage() {
           </h2>
 
           {appointments.length === 0 ? (
-            <p className="text-gray-600">No hay citas programadas para este día</p>
+            <p className="text-gray-600">{t('appointments.noAppointmentsDay')}</p>
           ) : (
             <div className="space-y-4">
               {appointments.map((appointment) => (
@@ -165,13 +154,13 @@ export default function AppointmentsPage() {
                       </div>
                       <div className="text-sm text-gray-600 space-y-1">
                         <p>
-                          <span className="font-medium">Cliente:</span> {appointment.user?.name || 'N/A'}
+                          <span className="font-medium">{t('appointments.customer')}:</span> {appointment.user?.name || 'N/A'}
                         </p>
                         <p>
-                          <span className="font-medium">Empleado:</span> {appointment.staff?.name || 'N/A'}
+                          <span className="font-medium">{t('appointments.staff')}:</span> {appointment.staff?.name || 'N/A'}
                         </p>
                         <p>
-                          <span className="font-medium">Total:</span> ${appointment.total_price.toFixed(2)}
+                          <span className="font-medium">{t('appointments.total')}:</span> ${appointment.total_price.toFixed(2)}
                         </p>
                       </div>
                     </div>
@@ -181,7 +170,7 @@ export default function AppointmentsPage() {
                           onClick={() => updateStatus(appointment.id, 'confirmed')}
                           className="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700"
                         >
-                          Confirmar
+                          {t('appointments.confirm')}
                         </button>
                       )}
                       {appointment.status !== 'completed' && appointment.status !== 'cancelled' && (
@@ -189,7 +178,7 @@ export default function AppointmentsPage() {
                           onClick={() => updateStatus(appointment.id, 'completed')}
                           className="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700"
                         >
-                          Completar
+                          {t('appointments.complete')}
                         </button>
                       )}
                       {appointment.status !== 'cancelled' && (
@@ -197,7 +186,7 @@ export default function AppointmentsPage() {
                           onClick={() => updateStatus(appointment.id, 'cancelled')}
                           className="px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700"
                         >
-                          Cancelar
+                          {t('appointments.cancel')}
                         </button>
                       )}
                     </div>

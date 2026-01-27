@@ -23,6 +23,7 @@ interface Customer {
 
 export default function CustomersPage() {
   const t = useTranslations()
+  const locale = useLocale()
   const router = useRouter()
   const { isSuperAdmin, isAdmin, isModerator } = useAuthStore()
   const [customers, setCustomers] = useState<Customer[]>([])
@@ -310,14 +311,14 @@ export default function CustomersPage() {
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {new Date(customer.created_at).toLocaleDateString('es-ES')}
+                    {new Date(customer.created_at).toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US')}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                     <button
                       onClick={() => handleEdit(customer)}
                       className="text-pink-600 hover:text-pink-900"
                     >
-                      Editar
+                      {t('common.edit')}
                     </button>
                   </td>
                 </tr>
@@ -333,11 +334,11 @@ export default function CustomersPage() {
           <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <div className="mt-3">
               <h3 className="text-lg font-medium text-gray-900 mb-4">
-                {isCreating ? 'Crear Cliente' : 'Editar Cliente'}
+                {isCreating ? t('customers.createCustomer') : t('customers.editCustomer')}
               </h3>
               <form onSubmit={handleSubmit}>
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700">Nombre</label>
+                  <label className="block text-sm font-medium text-gray-700">{t('common.name')}</label>
                   <input
                     type="text"
                     required
@@ -347,7 +348,7 @@ export default function CustomersPage() {
                   />
                 </div>
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700">Email</label>
+                  <label className="block text-sm font-medium text-gray-700">{t('common.email')}</label>
                   <input
                     type="email"
                     className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 bg-white text-gray-900"
@@ -356,19 +357,19 @@ export default function CustomersPage() {
                   />
                 </div>
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700">Teléfono</label>
+                  <label className="block text-sm font-medium text-gray-700">{t('common.phone')}</label>
                   <input
                     type="tel"
                     className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 bg-white text-gray-900"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="Opcional"
+                    placeholder={t('common.filter')}
                   />
                 </div>
                 {isCreating && (
                   <div className="mb-4">
                     <label className="block text-sm font-medium text-gray-700">
-                      Contraseña <span className="text-red-500">*</span>
+                      {t('common.password')} <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -377,13 +378,13 @@ export default function CustomersPage() {
                         className="mt-1 block w-full px-3 pr-10 py-2 rounded-md border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 bg-white text-gray-900"
                         value={formData.password}
                         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        placeholder="Mínimo 6 caracteres"
+                        placeholder={t('customers.passwordMinLength')}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-600 hover:text-pink-500 transition-colors duration-200"
-                        title={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                        title={showPassword ? t('common.hidePassword') : t('common.showPassword')}
                       >
                         {showPassword ? (
                           <svg
@@ -427,7 +428,7 @@ export default function CustomersPage() {
                 {!isCreating && (
                   <div className="mb-4">
                     <label className="block text-sm font-medium text-gray-700">
-                      Nueva Contraseña (opcional)
+                      {t('customers.newPassword')}
                     </label>
                     <div className="relative">
                       <input
@@ -435,13 +436,13 @@ export default function CustomersPage() {
                         className="mt-1 block w-full px-3 pr-10 py-2 rounded-md border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 bg-white text-gray-900"
                         value={formData.password}
                         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        placeholder="Dejar vacío para no cambiar"
+                        placeholder={t('customers.passwordPlaceholder')}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-600 hover:text-pink-500 transition-colors duration-200"
-                        title={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                        title={showPassword ? t('common.hidePassword') : t('common.showPassword')}
                       >
                         {showPassword ? (
                           <svg
@@ -490,7 +491,7 @@ export default function CustomersPage() {
                       checked={formData.is_active}
                       onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
                     />
-                    <span className="ml-2 text-sm text-gray-700">Activo</span>
+                    <span className="ml-2 text-sm text-gray-700">{t('common.active')}</span>
                   </label>
                 </div>
                 <div className="flex justify-end space-x-3">
@@ -503,13 +504,13 @@ export default function CustomersPage() {
                     }}
                     className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400"
                   >
-                    Cancelar
+                    {t('common.cancel')}
                   </button>
                   <button
                     type="submit"
                     className="px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-lg hover:from-pink-600 hover:to-purple-600"
                   >
-                    {isCreating ? 'Crear' : 'Guardar'}
+                    {isCreating ? t('common.create') : t('common.save')}
                   </button>
                 </div>
               </form>

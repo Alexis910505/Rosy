@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations, useLocale } from 'next-intl'
 import api from '@/lib/api'
 
 interface Staff {
@@ -21,6 +22,8 @@ interface TimeOff {
 }
 
 export default function TimeOffsPage() {
+  const t = useTranslations()
+  const locale = useLocale()
   const [timeOffs, setTimeOffs] = useState<TimeOff[]>([])
   const [staff, setStaff] = useState<Staff[]>([])
   const [loading, setLoading] = useState(true)
@@ -82,7 +85,7 @@ export default function TimeOffsPage() {
   }
 
   const handleDelete = async (id: string) => {
-    if (confirm('¿Estás seguro de eliminar este bloqueo?')) {
+    if (confirm(t('timeOffs.deleteConfirm'))) {
       try {
         await api.delete(`/time-offs/${id}`)
         fetchData()
@@ -95,11 +98,11 @@ export default function TimeOffsPage() {
   const getTypeLabel = (type: string) => {
     switch (type) {
       case 'vacation':
-        return 'Vacaciones'
+        return t('timeOffs.vacation')
       case 'break':
-        return 'Descanso'
+        return t('timeOffs.break')
       case 'unavailable':
-        return 'No Disponible'
+        return t('timeOffs.unavailable')
       default:
         return type
     }
@@ -116,7 +119,7 @@ export default function TimeOffsPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Bloqueos de Horarios</h1>
+        <h1 className="text-3xl font-bold text-gray-900">{t('timeOffs.title')}</h1>
         <button
           onClick={() => {
             resetForm()
@@ -124,7 +127,7 @@ export default function TimeOffsPage() {
           }}
           className="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700"
         >
-          + Nuevo Bloqueo
+          {t('timeOffs.newTimeOff')}
         </button>
       </div>
 
@@ -132,12 +135,12 @@ export default function TimeOffsPage() {
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Empleado</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fecha Inicio</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fecha Fin</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tipo</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Razón</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('appointments.staff')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('timeOffs.startDate')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('timeOffs.endDate')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('timeOffs.type')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('timeOffs.reason')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.actions')}</th>
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
@@ -147,11 +150,11 @@ export default function TimeOffsPage() {
                   {timeOff.staff?.name || 'N/A'}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                  {new Date(timeOff.start_date).toLocaleDateString('es-ES')}
+                  {new Date(timeOff.start_date).toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US')}
                   {timeOff.start_time && ` ${timeOff.start_time}`}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                  {new Date(timeOff.end_date).toLocaleDateString('es-ES')}
+                  {new Date(timeOff.end_date).toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US')}
                   {timeOff.end_time && ` ${timeOff.end_time}`}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
@@ -165,7 +168,7 @@ export default function TimeOffsPage() {
                     onClick={() => handleDelete(timeOff.id)}
                     className="text-red-600 hover:text-red-900"
                   >
-                    Eliminar
+                    {t('common.delete')}
                   </button>
                 </td>
               </tr>
@@ -177,10 +180,10 @@ export default function TimeOffsPage() {
       {showModal && (
         <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
           <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">Nuevo Bloqueo</h3>
+            <h3 className="text-lg font-bold text-gray-900 mb-4">{t('timeOffs.createTimeOff')}</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Empleado</label>
+                <label className="block text-sm font-medium text-gray-700">{t('appointments.staff')}</label>
                 <select
                   required
                   className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
@@ -195,7 +198,7 @@ export default function TimeOffsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Fecha Inicio</label>
+                <label className="block text-sm font-medium text-gray-700">{t('timeOffs.startDate')}</label>
                 <input
                   type="date"
                   required
@@ -205,7 +208,7 @@ export default function TimeOffsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Fecha Fin</label>
+                <label className="block text-sm font-medium text-gray-700">{t('timeOffs.endDate')}</label>
                 <input
                   type="date"
                   required
@@ -215,7 +218,7 @@ export default function TimeOffsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Hora Inicio (opcional)</label>
+                <label className="block text-sm font-medium text-gray-700">{t('timeOffs.startTime')}</label>
                 <input
                   type="time"
                   className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
@@ -224,7 +227,7 @@ export default function TimeOffsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Hora Fin (opcional)</label>
+                <label className="block text-sm font-medium text-gray-700">{t('timeOffs.endTime')}</label>
                 <input
                   type="time"
                   className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
@@ -233,20 +236,20 @@ export default function TimeOffsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Tipo</label>
+                <label className="block text-sm font-medium text-gray-700">{t('timeOffs.type')}</label>
                 <select
                   required
                   className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
                   value={formData.type}
                   onChange={(e) => setFormData({ ...formData, type: e.target.value })}
                 >
-                  <option value="vacation">Vacaciones</option>
-                  <option value="break">Descanso</option>
-                  <option value="unavailable">No Disponible</option>
+                  <option value="vacation">{t('timeOffs.vacation')}</option>
+                  <option value="break">{t('timeOffs.break')}</option>
+                  <option value="unavailable">{t('timeOffs.unavailable')}</option>
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Razón</label>
+                <label className="block text-sm font-medium text-gray-700">{t('timeOffs.reason')}</label>
                 <textarea
                   className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 resize-none"
                   value={formData.reason}
@@ -258,7 +261,7 @@ export default function TimeOffsPage() {
                   type="submit"
                   className="flex-1 bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700"
                 >
-                  Guardar
+                  {t('common.save')}
                 </button>
                 <button
                   type="button"
@@ -268,7 +271,7 @@ export default function TimeOffsPage() {
                   }}
                   className="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400"
                 >
-                  Cancelar
+                  {t('common.cancel')}
                 </button>
               </div>
             </form>

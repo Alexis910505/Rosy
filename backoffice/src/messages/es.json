@@ -22,7 +22,8 @@
     "phone": "Teléfono",
     "password": "Contraseña",
     "showPassword": "Mostrar contraseña",
-    "hidePassword": "Ocultar contraseña"
+    "hidePassword": "Ocultar contraseña",
+    "logout": "Cerrar Sesión"
   },
   "auth": {
     "login": "Iniciar Sesión",
@@ -123,14 +124,24 @@
     "deleteError": "Error al eliminar el cliente"
   },
   "appointments": {
-    "title": "Citas",
+    "title": "Agenda",
     "noAppointments": "No hay citas programadas",
+    "noAppointmentsDay": "No hay citas programadas para este día",
+    "selectDate": "Seleccionar fecha:",
     "date": "Fecha",
     "time": "Hora",
     "service": "Servicio",
     "customer": "Cliente",
     "staff": "Empleado",
-    "status": "Estado"
+    "status": "Estado",
+    "total": "Total",
+    "confirm": "Confirmar",
+    "complete": "Completar",
+    "cancel": "Cancelar",
+    "pending": "Pendiente",
+    "confirmed": "Confirmada",
+    "completed": "Completada",
+    "cancelled": "Cancelada"
   },
   "workingHours": {
     "title": "Horarios de Trabajo",
@@ -138,25 +149,59 @@
     "startTime": "Hora de Inicio",
     "endTime": "Hora de Fin",
     "isOpen": "Abierto",
-    "closed": "Cerrado"
+    "closed": "Cerrado",
+    "selectStaff": "Seleccionar Empleado",
+    "saveChanges": "Guardar Cambios",
+    "savedSuccess": "Horarios guardados exitosamente",
+    "saveError": "Error al guardar horarios",
+    "sunday": "Domingo",
+    "monday": "Lunes",
+    "tuesday": "Martes",
+    "wednesday": "Miércoles",
+    "thursday": "Jueves",
+    "friday": "Viernes",
+    "saturday": "Sábado"
   },
   "timeOffs": {
-    "title": "Bloqueos de Tiempo",
+    "title": "Bloqueos de Horarios",
     "createTimeOff": "Crear Bloqueo",
     "editTimeOff": "Editar Bloqueo",
     "deleteTimeOff": "Eliminar Bloqueo",
+    "newTimeOff": "+ Nuevo Bloqueo",
     "deleteConfirm": "¿Estás seguro de eliminar este bloqueo?",
-    "startDate": "Fecha de Inicio",
-    "endDate": "Fecha de Fin",
-    "reason": "Motivo"
+    "startDate": "Fecha Inicio",
+    "endDate": "Fecha Fin",
+    "startTime": "Hora Inicio (opcional)",
+    "endTime": "Hora Fin (opcional)",
+    "reason": "Razón",
+    "type": "Tipo",
+    "vacation": "Vacaciones",
+    "break": "Descanso",
+    "unavailable": "No Disponible"
   },
   "businesses": {
-    "title": "Agencias",
+    "title": "Gestión de Agencias",
     "createBusiness": "Crear Agencia",
     "editBusiness": "Editar Agencia",
     "deleteBusiness": "Eliminar Agencia",
-    "businessName": "Nombre de la Agencia",
+    "newBusiness": "+ Nueva Agencia",
+    "businessName": "Nombre",
     "code": "Código",
-    "deleteConfirm": "¿Estás seguro de eliminar esta agencia?"
+    "address": "Dirección",
+    "logo": "Logo",
+    "uploadingLogo": "Subiendo logo...",
+    "deleteConfirm": "¿Estás seguro de eliminar esta agencia?",
+    "checkingCode": "Verificando disponibilidad...",
+    "codeAvailable": "Código disponible",
+    "codeUnavailable": "Código no disponible",
+    "codeHint": "Solo letras minúsculas, números y guiones",
+    "chooseAvailableCode": "Por favor, elige un código disponible",
+    "saveError": "Error al guardar agencia",
+    "deleteError": "Error al eliminar agencia",
+    "uploadError": "Error al subir el logo",
+    "invalidImage": "Por favor selecciona un archivo de imagen",
+    "fileTooLarge": "El archivo es demasiado grande. Máximo 5MB",
+    "update": "Actualizar",
+    "create": "Crear"
   }
 }

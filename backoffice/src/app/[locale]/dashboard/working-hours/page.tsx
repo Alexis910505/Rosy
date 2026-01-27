@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import api from '@/lib/api'
 
 interface Staff {
@@ -15,21 +16,22 @@ interface WorkingHour {
   is_active: boolean
 }
 
-const DAYS = [
-  { value: 0, label: 'Domingo' },
-  { value: 1, label: 'Lunes' },
-  { value: 2, label: 'Martes' },
-  { value: 3, label: 'Miércoles' },
-  { value: 4, label: 'Jueves' },
-  { value: 5, label: 'Viernes' },
-  { value: 6, label: 'Sábado' },
-]
-
 export default function WorkingHoursPage() {
+  const t = useTranslations()
   const [staff, setStaff] = useState<Staff[]>([])
   const [selectedStaff, setSelectedStaff] = useState<string>('')
   const [workingHours, setWorkingHours] = useState<WorkingHour[]>([])
   const [loading, setLoading] = useState(true)
+
+  const DAYS = [
+    { value: 0, label: t('workingHours.sunday') },
+    { value: 1, label: t('workingHours.monday') },
+    { value: 2, label: t('workingHours.tuesday') },
+    { value: 3, label: t('workingHours.wednesday') },
+    { value: 4, label: t('workingHours.thursday') },
+    { value: 5, label: t('workingHours.friday') },
+    { value: 6, label: t('workingHours.saturday') },
+  ]
 
   useEffect(() => {
     fetchStaff()
@@ -81,10 +83,10 @@ export default function WorkingHoursPage() {
     try {
       const activeHours = workingHours.filter((h) => h.is_active)
       await api.put(`/staff/${selectedStaff}/working-hours`, activeHours)
-      alert('Horarios guardados exitosamente')
+      alert(t('workingHours.savedSuccess'))
     } catch (error) {
       console.error('Error saving working hours:', error)
-      alert('Error al guardar horarios')
+      alert(t('workingHours.saveError'))
     }
   }
 
@@ -107,18 +109,18 @@ export default function WorkingHoursPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Horarios de Trabajo</h1>
+        <h1 className="text-3xl font-bold text-gray-900">{t('workingHours.title')}</h1>
         <button
           onClick={handleSave}
           className="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700"
         >
-          Guardar Cambios
+          {t('workingHours.saveChanges')}
         </button>
       </div>
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Seleccionar Empleado
+          {t('workingHours.selectStaff')}
         </label>
         <select
           value={selectedStaff}
@@ -137,10 +139,10 @@ export default function WorkingHoursPage() {
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Día</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Activo</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Hora Inicio</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Hora Fin</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('workingHours.day')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('common.active')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('workingHours.startTime')}</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">{t('workingHours.endTime')}</th>
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">

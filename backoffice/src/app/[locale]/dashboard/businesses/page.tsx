@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import api from '@/lib/api'
 
 interface Business {
@@ -16,6 +17,7 @@ interface Business {
 }
 
 export default function BusinessesPage() {
+  const t = useTranslations()
   const [businesses, setBusinesses] = useState<Business[]>([])
   const [loading, setLoading] = useState(true)
   const [showModal, setShowModal] = useState(false)
@@ -72,13 +74,13 @@ export default function BusinessesPage() {
 
     // Validar tipo de archivo
     if (!file.type.startsWith('image/')) {
-      alert('Por favor selecciona un archivo de imagen')
+      alert(t('businesses.invalidImage'))
       return
     }
 
     // Validar tamaño (5MB)
     if (file.size > 5 * 1024 * 1024) {
-      alert('El archivo es demasiado grande. Máximo 5MB')
+      alert(t('businesses.fileTooLarge'))
       return
     }
 
@@ -105,7 +107,7 @@ export default function BusinessesPage() {
 
       setFormData({ ...formData, logo_url: response.data.logo_url })
     } catch (error: any) {
-      alert(error.response?.data?.message || 'Error al subir el logo')
+      alert(error.response?.data?.message || t('businesses.uploadError'))
       setLogoFile(null)
       setLogoPreview('')
     } finally {
@@ -136,7 +138,7 @@ export default function BusinessesPage() {
     setCodeValidation({
       checking: true,
       available: null,
-      message: 'Verificando...',
+      message: t('businesses.checkingCode'),
     })
 
     try {
@@ -150,7 +152,7 @@ export default function BusinessesPage() {
       setCodeValidation({
         checking: false,
         available: false,
-        message: error.response?.data?.message || 'Error al verificar el código',
+        message: error.response?.data?.message || t('businesses.codeUnavailable'),
       })
     }
   }
@@ -175,7 +177,7 @@ export default function BusinessesPage() {
     
     // Verificar que el código esté disponible antes de enviar
     if (!codeValidation.available && formData.code) {
-      alert('Por favor, elige un código disponible')
+      alert(t('businesses.chooseAvailableCode'))
       return
     }
 
@@ -189,7 +191,7 @@ export default function BusinessesPage() {
       resetForm()
       fetchBusinesses()
     } catch (error: any) {
-      const errorMessage = error.response?.data?.message || 'Error al guardar agencia'
+      const errorMessage = error.response?.data?.message || t('businesses.saveError')
       alert(errorMessage)
       
       // Si el error es por código duplicado, actualizar validación
@@ -224,13 +226,13 @@ export default function BusinessesPage() {
   }
 
   const handleDelete = async (id: string) => {
-    if (!confirm('¿Estás seguro de eliminar esta agencia?')) return
+    if (!confirm(t('businesses.deleteConfirm'))) return
 
     try {
       await api.delete(`/admin/businesses/${id}`)
       fetchBusinesses()
     } catch (error: any) {
-      alert(error.response?.data?.message || 'Error al eliminar agencia')
+      alert(error.response?.data?.message || t('businesses.deleteError'))
     }
   }
 
@@ -256,7 +258,7 @@ export default function BusinessesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-gray-500">Cargando...</div>
+        <div className="text-gray-500">{t('common.loading')}</div>
       </div>
     )
   }
@@ -264,7 +266,7 @@ export default function BusinessesPage() {
   return (
     <div className="p-6">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Gestión de Agencias</h1>
+        <h1 className="text-3xl font-bold text-gray-900">{t('businesses.title')}</h1>
         <button
           onClick={() => {
             resetForm()
@@ -272,7 +274,7 @@ export default function BusinessesPage() {
           }}
           className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 py-2 rounded-lg hover:from-pink-600 hover:to-purple-600 transition-all shadow-lg"
         >
-          + Nueva Agencia
+          {t('businesses.newBusiness')}
         </button>
       </div>
 
@@ -281,19 +283,19 @@ export default function BusinessesPage() {
           <thead className="bg-gray-50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Nombre
+                {t('common.name')}
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Código
+                {t('businesses.code')}
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Email
+                {t('common.email')}
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Teléfono
+                {t('common.phone')}
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Acciones
+                {t('common.actions')}
               </th>
             </tr>
           </thead>
@@ -328,13 +330,13 @@ export default function BusinessesPage() {
                         onClick={() => handleEdit(business)}
                         className="text-pink-600 hover:text-pink-900"
                       >
-                        Editar
+                        {t('common.edit')}
                       </button>
                       <button
                         onClick={() => handleDelete(business.id)}
                         className="text-red-600 hover:text-red-900"
                       >
-                        Eliminar
+                        {t('common.delete')}
                       </button>
                     </td>
               </tr>
@@ -349,22 +351,22 @@ export default function BusinessesPage() {
           <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <div className="mt-3">
               <h3 className="text-lg font-medium text-gray-900 mb-4">
-                {editingBusiness ? 'Editar Agencia' : 'Nueva Agencia'}
+                {editingBusiness ? t('businesses.editBusiness') : t('businesses.createBusiness')}
               </h3>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('businesses.businessName')}</label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
-                    placeholder="Nombre de la agencia"
+                    placeholder={t('businesses.businessName')}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('common.email')}</label>
                   <input
                     type="email"
                     required
@@ -375,7 +377,7 @@ export default function BusinessesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Código</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('businesses.code')}</label>
                   <input
                     type="text"
                     required
@@ -396,7 +398,7 @@ export default function BusinessesPage() {
                   {codeValidation.checking && (
                     <p className="mt-1 text-xs text-yellow-600 flex items-center">
                       <span className="animate-spin mr-1">⏳</span>
-                      Verificando disponibilidad...
+                      {t('businesses.checkingCode')}
                     </p>
                   )}
                   {!codeValidation.checking && codeValidation.message && (
@@ -411,11 +413,11 @@ export default function BusinessesPage() {
                     </p>
                   )}
                   {!codeValidation.checking && !codeValidation.message && formData.code && (
-                    <p className="mt-1 text-xs text-gray-500">Solo letras minúsculas, números y guiones</p>
+                    <p className="mt-1 text-xs text-gray-500">{t('businesses.codeHint')}</p>
                   )}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('common.phone')}</label>
                   <input
                     type="tel"
                     value={formData.phone}
@@ -425,17 +427,17 @@ export default function BusinessesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Dirección</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('businesses.address')}</label>
                   <textarea
                     value={formData.address}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                     className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 resize-none"
                     rows={3}
-                    placeholder="Dirección de la agencia"
+                    placeholder={t('businesses.address')}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Logo</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{t('businesses.logo')}</label>
                   {(logoPreview || formData.logo_url) && (
                     <div className="mb-3">
                       <img
@@ -453,7 +455,7 @@ export default function BusinessesPage() {
                     className="mt-1 block w-full text-sm text-gray-900 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100 file:cursor-pointer"
                   />
                   {uploadingLogo && (
-                    <p className="mt-2 text-sm text-gray-500">Subiendo logo...</p>
+                    <p className="mt-2 text-sm text-gray-500">{t('businesses.uploadingLogo')}</p>
                   )}
                 </div>
                 <div className="flex justify-end space-x-3 mt-6">
@@ -465,13 +467,13 @@ export default function BusinessesPage() {
                     }}
                     className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300"
                   >
-                    Cancelar
+                    {t('common.cancel')}
                   </button>
                   <button
                     type="submit"
                     className="px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-lg hover:from-pink-600 hover:to-purple-600"
                   >
-                    {editingBusiness ? 'Actualizar' : 'Crear'}
+                    {editingBusiness ? t('businesses.update') : t('businesses.create')}
                   </button>
                 </div>
               </form>

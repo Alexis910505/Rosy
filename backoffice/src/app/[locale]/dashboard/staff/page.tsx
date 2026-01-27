@@ -378,11 +378,11 @@ export default function StaffPage() {
         <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
           <div className="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
             <h3 className="text-lg font-bold text-gray-900 mb-4">
-              {editingStaff ? 'Editar Empleado' : 'Nuevo Empleado'}
+              {editingStaff ? t('staff.editStaff') : t('staff.createStaff')}
             </h3>
             <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Nombre</label>
+                <label className="block text-sm font-medium text-gray-700">{t('common.name')}</label>
                 <input
                   type="text"
                   required
@@ -392,7 +392,7 @@ export default function StaffPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Email</label>
+                <label className="block text-sm font-medium text-gray-700">{t('common.email')}</label>
                 <input
                   type="email"
                   required
@@ -403,7 +403,7 @@ export default function StaffPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Teléfono</label>
+                <label className="block text-sm font-medium text-gray-700">{t('common.phone')}</label>
                 <input
                   type="tel"
                   className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
@@ -413,7 +413,7 @@ export default function StaffPage() {
               </div>
               {!isModerator() && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Rol</label>
+                  <label className="block text-sm font-medium text-gray-700">{t('staff.role')}</label>
                   <select
                     required
                     disabled={isModerator() && editingStaff?.role === 'admin'}
@@ -421,25 +421,25 @@ export default function StaffPage() {
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value as 'admin' | 'moderator' | 'employee' })}
                   >
-                    <option value="employee">Empleado</option>
-                    <option value="moderator">Moderador</option>
-                    <option value="admin">Administrador</option>
+                    <option value="employee">{t('roles.employee')}</option>
+                    <option value="moderator">{t('roles.moderator')}</option>
+                    <option value="admin">{t('roles.admin')}</option>
                   </select>
                   {isModerator() && editingStaff?.role === 'admin' && (
-                    <p className="mt-1 text-sm text-red-600">No puedes cambiar el rol de un administrador</p>
+                    <p className="mt-1 text-sm text-red-600">{t('staff.cannotEditAdmin')}</p>
                   )}
                 </div>
               )}
               {isSuperAdmin() && !editingStaff && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Agencia *</label>
+                  <label className="block text-sm font-medium text-gray-700">{t('staff.business')} *</label>
                   <select
                     required
                     className="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
                     value={formData.business_id}
                     onChange={(e) => setFormData({ ...formData, business_id: e.target.value })}
                   >
-                    <option value="">-- Selecciona una agencia --</option>
+                    <option value="">-- {t('common.filter')} --</option>
                     {businesses.map((business) => (
                       <option key={business.id} value={business.id}>
                         {business.name} ({business.code})
@@ -451,7 +451,7 @@ export default function StaffPage() {
               {(!editingStaff || formData.password) && (
                 <div>
                   <label className="block text-sm font-medium text-gray-700">
-                    {editingStaff ? 'Nueva Contraseña (dejar vacío para no cambiar)' : 'Contraseña'}
+                    {editingStaff ? t('staff.newPassword') : t('common.password')}
                   </label>
                   <div className="relative">
                     <input
@@ -466,7 +466,7 @@ export default function StaffPage() {
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-600 hover:text-pink-500 transition-colors duration-200"
-                      title={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                      title={showPassword ? t('common.hidePassword') : t('common.showPassword')}
                     >
                       {showPassword ? (
                         <svg
@@ -514,14 +514,14 @@ export default function StaffPage() {
                   checked={formData.is_active}
                   onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
                 />
-                <label className="ml-2 block text-sm text-gray-700">Activo</label>
+                <label className="ml-2 block text-sm text-gray-700">{t('common.active')}</label>
               </div>
               <div className="flex space-x-2">
                 <button
                   type="submit"
                   className="flex-1 bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700"
                 >
-                  Guardar
+                  {t('common.save')}
                 </button>
                 <button
                   type="button"
@@ -535,7 +535,7 @@ export default function StaffPage() {
                   }}
                   className="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400"
                 >
-                  Cancelar
+                  {t('common.cancel')}
                 </button>
               </div>
             </form>
