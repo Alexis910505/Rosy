@@ -45,8 +45,23 @@ jobs:
             echo "skip=false" >> $GITHUB_OUTPUT
           fi
 
+      - name: Verify Vercel connection
+        if: steps.check-vercel.outputs.skip != 'true'
+        working-directory: ./backoffice
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          echo "🔍 Verificando conexión con Vercel..."
+          npx vercel@latest whoami --token $VERCEL_TOKEN || {
+            echo "❌ Error: No se pudo autenticar con Vercel"
+            echo "Verifica que VERCEL_TOKEN sea válido"
+            exit 1
+          }
+          echo "✅ Autenticación exitosa con Vercel"
+
       - name: Deploy to Vercel
         if: steps.check-vercel.outputs.skip != 'true'
+        id: deploy-vercel
         uses: amondnet/vercel-action@v25
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
@@ -59,15 +74,27 @@ jobs:
       - name: Vercel deployment status
         if: always() && steps.check-vercel.outputs.skip != 'true'
         run: |
-          if [ "${{ job.status }}" == "success" ]; then
+          if [ "${{ steps.deploy-vercel.outcome }}" == "success" ]; then
             echo "✅ Deploy a Vercel completado exitosamente"
           else
-            echo "❌ Deploy a Vercel falló"
-            echo "Verifica que:"
-            echo "1. VERCEL_TOKEN sea válido"
-            echo "2. VERCEL_ORG_ID corresponda a tu organización"
-            echo "3. VERCEL_PROJECT_ID corresponda a un proyecto existente"
-            echo "4. El proyecto esté vinculado a tu cuenta de Vercel"
+            echo "❌ Deploy a Vercel falló" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "### Posibles causas:" >> $GITHUB_STEP_SUMMARY
+            echo "1. **Proyecto no existe**: El VERCEL_PROJECT_ID no corresponde a un proyecto existente" >> $GITHUB_STEP_SUMMARY
+            echo "2. **IDs incorrectos**: VERCEL_ORG_ID o VERCEL_PROJECT_ID son incorrectos" >> $GITHUB_STEP_SUMMARY
+            echo "3. **Proyecto en otra organización**: El proyecto existe pero en otra org" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "### Solución:" >> $GITHUB_STEP_SUMMARY
+            echo "1. Ve a https://vercel.com/new" >> $GITHUB_STEP_SUMMARY
+            echo "2. Importa este repositorio: \`Alexis910505/beautystyle\`" >> $GITHUB_STEP_SUMMARY
+            echo "3. Configura el proyecto:" >> $GITHUB_STEP_SUMMARY
+            echo "   - Root Directory: \`backoffice\`" >> $GITHUB_STEP_SUMMARY
+            echo "   - Framework Preset: Next.js" >> $GITHUB_STEP_SUMMARY
+            echo "   - Build Command: \`npm run build\`" >> $GITHUB_STEP_SUMMARY
+            echo "   - Output Directory: \`.next\`" >> $GITHUB_STEP_SUMMARY
+            echo "4. En Settings > General, copia el **Project ID**" >> $GITHUB_STEP_SUMMARY
+            echo "5. En Account Settings, copia el **Team ID** (es el ORG_ID)" >> $GITHUB_STEP_SUMMARY
+            echo "6. Actualiza los secrets en GitHub con los valores correctos" >> $GITHUB_STEP_SUMMARY
           fi
 
   build-only:
