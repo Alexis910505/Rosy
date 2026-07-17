@@ -26,7 +26,7 @@ class _HomeViewState extends State<HomeView> {
   String? _userRole;
   bool _isLoadingRole = true;
   DateTime _currentDateStart = DateTime.now();
-  bool _isMonthlyView = false; // false = vista semanal, true = vista mensual
+  final bool _isMonthlyView = false; // false = vista semanal, true = vista mensual
   DateTime _currentMonth = DateTime(
       DateTime.now().year, DateTime.now().month, 1); // Para navegación mensual
   List<Map<String, dynamic>> _timeOffs = []; // Time-offs del empleado
@@ -1071,7 +1071,7 @@ class _HomeViewState extends State<HomeView> {
       final isBlocked = _isHourBlockedByTimeOff(hour, day);
       if (isBlocked) {
         print(
-            '🚫 Hora bloqueada por time-off: ${hour}:00 el ${DateFormat('yyyy-MM-dd').format(day)}');
+            '🚫 Hora bloqueada por time-off: $hour:00 el ${DateFormat('yyyy-MM-dd').format(day)}');
         return _buildTimeOffBlock(hour, day, null);
       }
 

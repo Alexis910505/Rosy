@@ -41,7 +41,7 @@ class StorageService {
     await prefs.setString(_keyUserRole, role);
     print('💾 StorageService - Rol guardado: $role');
     // Verificar que se guardó correctamente
-    final saved = await prefs.getString(_keyUserRole);
+    final saved = prefs.getString(_keyUserRole);
     print('💾 StorageService - Verificación: rol leído después de guardar: $saved');
   }
 
