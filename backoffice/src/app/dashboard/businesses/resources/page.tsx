@@ -583,7 +583,7 @@ export default function BusinessResourcesPage() {
             <div className="flex items-center space-x-4">
               {selectedBusiness.logo_url && (
                 <img
-                  src={`http://localhost:3000${selectedBusiness.logo_url}`}
+                  src={`http://localhost:3002${selectedBusiness.logo_url}`}
                   alt={selectedBusiness.name}
                   className="h-16 w-16 rounded-full object-cover"
                 />

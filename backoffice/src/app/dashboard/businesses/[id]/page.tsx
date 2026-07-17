@@ -162,7 +162,7 @@ export default function BusinessDetailPage() {
         <div className="flex items-center space-x-4">
           {business.logo_url && (
             <img
-              src={`http://localhost:3000${business.logo_url}`}
+              src={`http://localhost:3002${business.logo_url}`}
               alt={business.name}
               className="h-16 w-16 rounded-full object-cover"
             />

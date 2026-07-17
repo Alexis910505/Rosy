@@ -16,10 +16,11 @@ async function bootstrap() {
     : [
         'http://localhost:3000',
         'http://localhost:3001',
+        'http://localhost:3002',
+        'http://localhost:3003',
         // Permitir todas las URLs de Vercel
         /^https:\/\/.*\.vercel\.app$/,
         /^https:\/\/.*\.vercel\.dev$/,
-        // URLs de ngrok deben configurarse en ALLOWED_ORIGINS
       ];
 
   app.enableCors({
@@ -69,7 +70,7 @@ async function bootstrap() {
     prefix: '/uploads',
   });
 
-  const port = process.env.PORT || 3000;
+  const port = process.env.PORT || 3002;
   await app.listen(port);
   console.log(`🚀 Server running on http://localhost:${port}/v1`);
 }

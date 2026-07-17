@@ -304,7 +304,7 @@ export default function BusinessesPage() {
                   <div className="flex items-center">
                     {business.logo_url && (
                       <img
-                        src={business.logo_url.startsWith('http') ? business.logo_url : `${process.env.NEXT_PUBLIC_API_URL?.replace('/v1', '') || 'http://localhost:3000'}${business.logo_url}`}
+                        src={business.logo_url.startsWith('http') ? business.logo_url : `${process.env.NEXT_PUBLIC_API_URL?.replace('/v1', '') || 'http://localhost:3002'}${business.logo_url}`}
                         alt={business.name}
                         className="h-10 w-10 rounded-full mr-3 object-cover"
                       />
@@ -439,7 +439,7 @@ export default function BusinessesPage() {
                   {(logoPreview || formData.logo_url) && (
                     <div className="mb-3">
                       <img
-                        src={logoPreview || (formData.logo_url.startsWith('http') ? formData.logo_url : `${process.env.NEXT_PUBLIC_API_URL?.replace('/v1', '') || 'http://localhost:3000'}${formData.logo_url}`)}
+                        src={logoPreview || (formData.logo_url.startsWith('http') ? formData.logo_url : `${process.env.NEXT_PUBLIC_API_URL?.replace('/v1', '') || 'http://localhost:3002'}${formData.logo_url}`)}
                         alt="Preview del logo"
                         className="h-24 w-24 object-cover rounded-lg border-2 border-gray-200"
                       />

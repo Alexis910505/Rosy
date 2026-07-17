@@ -1,13 +1,11 @@
 class ApiConstants {
-  // Para desarrollo/pruebas: usar ngrok
-  // ⚠️ IMPORTANTE: Actualiza esta URL cuando reinicies ngrok
-  static const String baseUrl = 'https://bilateral-nosebanded-erma.ngrok-free.dev/v1';
-  static const String serverBaseUrl = 'https://bilateral-nosebanded-erma.ngrok-free.dev';
-  
-  // Para emulador Android local: 'http://10.0.2.2:3000/v1'
-  // Para dispositivo físico local: 'http://[TU-IP]:3000/v1' (ej: 'http://192.168.1.100:3000/v1')
-  // Para iOS Simulator local: 'http://localhost:3000/v1'
-  // En producción: 'https://api.beautystyle.app/v1'
+  // Desarrollo local (emulador Android → host machine)
+  // Backend en puerto 3002
+  static const String baseUrl = 'http://10.0.2.2:3002/v1';
+  static const String serverBaseUrl = 'http://10.0.2.2:3002';
+
+  // Para dispositivo físico: 'http://[TU-IP]:3002/v1'
+  // Para iOS Simulator: 'http://localhost:3002/v1'
   
   // Endpoints
   static const String auth = '/auth';
@@ -38,4 +36,3 @@ class ApiConstants {
     return '$serverBaseUrl$relativePath';
   }
 }
-

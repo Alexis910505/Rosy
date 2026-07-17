@@ -7,7 +7,7 @@ const nextConfig = {
   reactStrictMode: true,
   // Variables de entorno públicas
   env: {
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/v1',
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002/v1',
   },
   // Desactivar export estático para Vercel (solo necesario para GitHub Pages)
   // output: 'export', // NO activar para Vercel

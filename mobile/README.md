@@ -81,8 +81,8 @@ lib/
 Edita `lib/core/constants/api_constants.dart` para cambiar la URL del backend:
 
 ```dart
-static const String baseUrl = 'http://localhost:3000/v1';
-// En producción: 'https://api.rosy.app/v1'
+static const String baseUrl = 'http://10.0.2.2:3002/v1'; // Emulador Android
+// static const String baseUrl = 'http://localhost:3002/v1'; // iOS Simulator
 ```
 
 ## 📝 Notas
